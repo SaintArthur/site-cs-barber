@@ -16,7 +16,7 @@ Levantado em 23/09/2026 e atualizado no mesmo dia, depois das correções.
   `og.jpg?v=20261124`, para o WhatsApp e o Facebook buscarem a nova em vez da
   prévia guardada. Ao trocar a imagem de novo, mude também esse `?v=`.
 - **WhatsApp**: os 7 links `wa.me` e o montado pelo JavaScript do formulário
-  apontam para `5527999073651`, o comercial da Conecta — o mesmo do site
+  apontam para `5527998296657`, o comercial da Conecta — o mesmo do site
   institucional, por decisão do dono. O número pessoal do Matheus
   (`5527999941710`) saiu.
 - **CNPJ** saiu do rodapé, por decisão do dono. A razão social ficou.
