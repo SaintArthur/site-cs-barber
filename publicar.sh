@@ -35,6 +35,9 @@ aws s3 cp robots.txt "s3://$BUCKET/robots.txt" --region "$REGIAO" \
   --content-type "text/plain; charset=utf-8"
 aws s3 cp sitemap.xml "s3://$BUCKET/sitemap.xml" --region "$REGIAO" \
   --content-type "application/xml; charset=utf-8"
+# /favicon.ico na raiz: é onde o Google e navegadores antigos procuram o ícone primeiro.
+aws s3 cp favicon.ico "s3://$BUCKET/favicon.ico" --region "$REGIAO" \
+  --content-type "image/x-icon" --cache-control "public, max-age=86400"
 aws s3 sync assets "s3://$BUCKET/assets" --region "$REGIAO" --exclude "_originais/*" --delete
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" \
   --query 'Invalidation.{Id:Id,Status:Status}' --output text
