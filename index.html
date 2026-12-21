@@ -656,13 +656,18 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
    com ".phone img" a regra esticava o rosto da Bella dentro da conversa. */
 .phone:has(>img){container-type:inline-size}
 .phone>img,.par .phone>img,.um .phone>img,.m-cel .phone>img{box-sizing:content-box;padding:4.5cqw 0 3cqw;background:linear-gradient(var(--topo,#1a1e23) 50%,var(--pe,#0d0c11) 50%);border-radius:11cqw}
-/* lupa sobre a tela do notebook: o trecho que importa, num tamanho que se lê (Impeccable F7) */
-.com-zoom{position:relative;width:100%}
-.m-nb .com-zoom{width:min(100%,400px);margin-inline:auto}
-.m-nb .com-zoom .laptop{width:100%}
-.zoom{position:absolute;left:-3%;bottom:-6%;width:72%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px -16px rgba(0,0,0,.8);background:#14171b}
-.m-nb .zoom{width:86%;left:-4%;bottom:-10%}
-@media(max-width:640px){.zoom{width:88%;left:-2%;bottom:-12%}.pilha{padding-bottom:28px}.m-nb .com-zoom{margin-bottom:24px}}
+/* agenda das 16h: a mesma tela em lista e em grade, alternando (Rayan, 22/12/2026: "manda um
+   print da lista e da grade, tira aquele print da lista vazado") */
+.lista-grade .lap-scr{display:grid}
+.lista-grade .lap-scr>img{grid-area:1/1}
+.lista-grade .vista-grade{opacity:0;animation:vista 9s ease-in-out infinite}
+@keyframes vista{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.vistas{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.vistas span{font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--muted);border:1px solid var(--line)}
+.vistas .v-lista{animation:vl 9s ease-in-out infinite}.vistas .v-grade{animation:vg 9s ease-in-out infinite}
+@keyframes vl{0%,42%,100%{color:var(--text);border-color:var(--azul-ink)}50%,92%{color:var(--muted);border-color:var(--line)}}
+@keyframes vg{0%,42%,100%{color:var(--muted);border-color:var(--line)}50%,92%{color:var(--text);border-color:var(--azul-ink)}}
+@media(prefers-reduced-motion:reduce){.lista-grade .vista-grade,.vistas span{animation:none}.vistas{display:none}}
 /* menu no celular */
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,238,241,.25);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin-left:10px}
 .burger span{display:block;width:16px;height:1.6px;background:var(--text);transition:transform .25s}
@@ -838,7 +843,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="lado-txt rv"><span class="hora" aria-hidden="true">16h</span><p class="eyebrow">Pagamento e agenda juntos</p><h2 class="h2">O pagamento cai e a agenda já sabe.</h2><p class="txt">Pix, crédito, débito ou dinheiro: cada atendimento mostra como foi pago. O que falta receber aparece antes de virar prejuízo.</p></div>
       <div class="lado-img rv pilha">
         <div class="duas"><img class="foto" src="assets/lp/ferramentas.webp" alt="Ferramentas de barbeiro sobre a bancada" width="900" height="600" loading="lazy" decoding="async"><img class="foto" src="assets/lp/degrade.webp" alt="Barbeiro finalizando um degradê" width="1000" height="667" loading="lazy" decoding="async"></div>
-        <div class="com-zoom"><div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-agenda.webp" alt="Tela real: a agenda do dia no computador, com cada atendimento marcado como pago no Pix, crédito, débito ou dinheiro" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div><img class="zoom" src="assets/lp/zoom-agenda.webp" alt="" width="1270" height="250" loading="lazy" decoding="async"></div>
+        <div class="lista-grade">
+          <div class="laptop"><div class="lap-scr"><img class="vista-lista" src="assets/lp/nb-agenda.webp" alt="Tela real: a agenda do dia em lista, com cada atendimento marcado como pago no Pix, crédito, débito ou dinheiro" width="1600" height="1000" loading="lazy" decoding="async"><img class="vista-grade" src="assets/lp/nb-agenda-grade.webp" alt="Tela real: a mesma agenda em grade, uma coluna por barbeiro" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div>
+          <p class="vistas" aria-hidden="true"><span class="v-lista">Lista</span><span class="v-grade">Grade</span></p>
+        </div>
       </div>
     </div>
     <div class="cena inv">
@@ -858,7 +866,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="m3 m-cel"><div class="phone " style="--topo:#0b0d0f;--pe:#1a1e23"><img src="assets/lp/cel-avaliacao.webp" alt="Tela real: o cliente avalia o atendimento" width="600" height="1298" loading="lazy" decoding="async"></div><div class="rot"><strong>Avaliações</strong><span>O cliente avalia logo depois do corte.</span></div></div>
       <div class="m4"><img class="foto" src="assets/lp/secador.webp" alt="Barbeiro secando o cabelo de um cliente" width="867" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Pagamento online</strong><span>Pix e cartão pelo link, quando a barbearia quiser.</span></div></div>
       <div class="m5"><img class="foto" src="assets/lp/corte.webp" alt="Corte com tesoura em close" width="1040" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Fidelidade</strong><span>Pontos para o cliente voltar.</span></div></div>
-      <div class="m6 m-nb"><div class="com-zoom"><div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-clientes.webp" alt="Tela real: a lista de clientes da barbearia" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div><img class="zoom" src="assets/lp/zoom-clientes.webp" alt="" width="1260" height="275" loading="lazy" decoding="async"></div><div class="rot"><strong>Clientes</strong><span>Quem veio, o que fez e quanto gastou.</span></div></div>
+      <div class="m6 m-nb"><div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-clientes.webp" alt="Tela real: a lista de clientes da barbearia" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div><div class="rot"><strong>Clientes</strong><span>Quem veio, o que fez e quanto gastou.</span></div></div>
     </div>
   </div>
 </section>
