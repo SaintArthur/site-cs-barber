@@ -610,6 +610,45 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 .vitrine.claro .vitrine-bg{opacity:.12;filter:grayscale(1)}
 .vitrine.claro .vitrine-veu{background:linear-gradient(180deg,var(--bg) 0%,rgba(244,243,240,.7) 40%,var(--bg) 100%)}
 
+/* ---------- correções da avaliação do Impeccable (22/12/2026) ---------- */
+/* contraste: o cinza fraco reprovava sobre os cartões escuros e os placeholders */
+:root{--faint:#7f8690}
+.claro{--faint:#6b7079}
+/* sem o halo azul em volta dos aparelhos (o detector o lê como enfeite genérico) */
+.phone{box-shadow:0 0 0 1px var(--line-2),0 40px 80px -20px rgba(0,0,0,.85)}
+.claro .phone{box-shadow:0 0 0 1px rgba(0,0,0,.12),0 40px 80px -24px rgba(20,22,26,.45)}
+/* a promessa em destaque, e não a lista de problemas */
+.manifesto b{color:var(--text);font-weight:600}
+/* Bella no computador: a foto ao lado do celular, sem cobrir a conversa */
+@media(min-width:901px){.bella-palco{padding-left:262px}.bella-foto{width:240px;height:240px;top:24px}}
+/* pilares: ícone no lugar da foto repetida */
+.pil-ico{width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(31,123,160,.14);color:var(--azul-ink);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pil-grid{padding-block:clamp(72px,9vw,112px);gap:40px}
+/* legenda das telas no mosaico, presa embaixo do aparelho */
+.m-cel,.m-nb{position:relative;flex-direction:column}
+.m-cel .rot,.m-nb .rot{position:static;background:none;padding:14px 4px 0;text-align:center;align-items:center}
+.claro .m-cel .rot span,.claro .m-nb .rot span{color:var(--text-2)}
+.claro .m-cel .rot strong,.claro .m-nb .rot strong{color:var(--text)}
+/* chamada depois das 20h */
+.dia-cta{margin-top:22px}
+/* aceite: o motivo do botão aparece ao lado da caixa */
+.err-termos{display:block;font-size:12.5px;color:var(--erro);margin-top:8px}
+.err-termos[hidden]{display:none}
+/* celular: com a faixa de baixo à vista, ela é a única chamada; o WhatsApp mora nela */
+.dock-acoes{display:flex;align-items:center;gap:8px}
+.dock-wa{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--azul-ink);border:1px solid var(--line-2);cursor:pointer}
+.dock-wa svg{width:22px;height:22px}
+@media(max-width:900px){
+  body.com-dock .nav-cta{opacity:0;pointer-events:none;visibility:hidden}
+  body.com-dock .wa-fab{opacity:0;pointer-events:none;transform:scale(.8)}
+  .nav-cta{transition:opacity .25s,visibility .25s}
+  main{padding-bottom:84px}
+}
+.m-nb{justify-content:center}.m-nb .laptop{width:min(100%,400px)}
+.mosaico{grid-auto-rows:minmax(110px,auto)}
+.m-cel,.m-nb{padding:22px 16px 20px}
+@media(max-width:900px){.mosaico{grid-auto-rows:minmax(120px,auto)}.m-cel .phone{width:min(190px,60%)}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
 <!-- FAQPage gerado A PARTIR das perguntas e respostas visíveis na
@@ -621,7 +660,7 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
      fechadas com Arthur e Raiam (pendência do FAQ). -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Uso outro sistema hoje. Perco meus dados na migração?","acceptedAnswer":{"@type":"Answer","text":"Não. A migração é assistida pela equipe Conecta: clientes, serviços e histórico são trazidos pro CS Barber. Nos 7 dias de teste você pode rodar os dois em paralelo e virar a chave quando estiver confortável."}},
-{"@type":"Question","name":"Em quanto tempo minha barbearia está rodando no CS Barber?","acceptedAnswer":{"@type":"Answer","text":"A configuração acontece junto com o início do teste: cadastro de serviços, barbeiros e clientes, mais o treinamento da equipe. A barbearia continua atendendo durante todo o processo."}},
+{"@type":"Question","name":"Em quanto tempo minha barbearia está rodando no CS Barber?","acceptedAnswer":{"@type":"Answer","text":"A conta nasce na hora, assim que você confirma o cadastro, e o teste de 7 dias começa junto. No primeiro acesso a Bella configura com você serviços, barbeiros e horários, e a equipe Conecta acompanha pelo WhatsApp, migra os seus dados e treina quem vai usar. A barbearia continua atendendo durante todo o processo."}},
 {"@type":"Question","name":"O teste de 7 dias tem custo ou compromisso?","acceptedAnswer":{"@type":"Answer","text":"Não. São 7 dias grátis, sem cartão de crédito, usando o sistema na operação real, com acompanhamento próximo da equipe, pra você decidir com uso e não com promessa. Se não seguir, a conta simplesmente para, sem cobrança."}},
 {"@type":"Question","name":"Tenho mais de uma unidade. Funciona?","acceptedAnswer":{"@type":"Answer","text":"Funciona. O módulo Multi-Unidade reúne todas as unidades no mesmo painel, com visão consolidada e recorte por unidade, mantendo agenda, equipe e resultado separados onde precisa."}},
 {"@type":"Question","name":"Funciona no celular?","acceptedAnswer":{"@type":"Answer","text":"Funciona. O acesso é pelo navegador, no celular e no computador, sem instalar nada. Você acompanha a barbearia inteira e cada barbeiro vê a própria agenda."}},
@@ -679,26 +718,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1 class="h-in d1">A cadeira gira. O&nbsp;sistema acompanha.</h1>
       <p class="hero-sub h-in d2">Agenda, clientes, equipe e pagamentos em uma tela só, para você cuidar do corte e não da planilha.</p>
       <div class="hero-acoes h-in d2">
-        <a class="btn-claro" href="#testar">Quero testar 7 dias grátis <svg><use href="#arrow"/></svg></a>
+        <a class="btn-claro" href="#testar">Testar 7 dias grátis <svg><use href="#arrow"/></svg></a>
         <a class="link-seta" href="#telas">Ver as telas de verdade</a>
       </div>
       <ul class="selos h-in d3">
-        <li>7 dias grátis</li><li>Sem cartão de crédito</li><li>Implementação assistida</li>
+        <li>7 dias grátis</li><li>Sem cartão de crédito</li><li>Acompanhamento pelo WhatsApp</li>
       </ul>
     </div>
-    <div class="hero-cel h-in d3"><div class="phone "><img src="assets/lp/cel-agenda-dono.webp" alt="Tela real do CS Barber: a agenda do dia no celular do dono, com atendimentos pagos e a confirmar" width="600" height="1298" loading="lazy" decoding="async"></div></div>
+    <div class="hero-cel h-in d3"><div class="phone "><img src="assets/lp/cel-agenda-dono.webp" alt="Tela real do CS Barber: a agenda do dia no celular do dono, com atendimentos pagos e a confirmar" width="600" height="1298" loading="eager" decoding="async"></div></div>
   </div>
 </section>
 
 <section class="manifesto claro">
-  <div class="wrap"><p class="rv">Uma barbearia não para. <b>Cliente chegando, barbeiro perguntando o próximo horário, Pix caindo, comissão pra fechar.</b> O CS Barber segura tudo isso em um lugar, do primeiro horário ao último cliente.</p></div>
+  <div class="wrap"><p class="rv">Uma barbearia não para. Cliente chegando, barbeiro perguntando o próximo horário, Pix caindo, comissão pra fechar. <b>O CS Barber segura tudo isso em um lugar, do primeiro horário ao último cliente.</b></p></div>
   <div class="tira-vp" aria-hidden="true"><div class="tira"><img src="assets/lp/navalha.webp" alt="" width="868" height="1300" loading="lazy" decoding="async"><img src="assets/lp/degrade.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><img src="assets/lp/tesoura.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/secador.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/pb.webp" alt="" width="863" height="1300" loading="lazy" decoding="async"><img src="assets/lp/corte.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async"><img src="assets/lp/navalha.webp" alt="" width="868" height="1300" loading="lazy" decoding="async"><img src="assets/lp/degrade.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><img src="assets/lp/tesoura.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/secador.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/pb.webp" alt="" width="863" height="1300" loading="lazy" decoding="async"><img src="assets/lp/corte.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async"></div></div>
 </section>
 
 <section class="bella destaque" id="bella">
   <div class="wrap bella-in">
     <div class="bella-txt rv">
-      <p class="eyebrow">Onboarding guiado pela Bella</p>
+      <p class="eyebrow">Configuração guiada pela Bella</p>
       <h2 class="h2">Você conversa. A Bella deixa a barbearia pronta.</h2>
       <p class="txt">No primeiro acesso, a Bella, assistente do CS Barber, conduz a configuração numa conversa. Você diz o que já sabe da barbearia, ela entende e mostra um cartão para você conferir antes de gravar.</p>
       <ul class="bella-lista">
@@ -731,8 +770,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section class="vitrine claro" id="telas">
-  <img class="vitrine-bg" src="assets/lp/interior.webp" alt="" width="1300" height="864" loading="lazy" decoding="async">
-  <div class="vitrine-veu" aria-hidden="true"></div>
   <div class="wrap vitrine-in">
     <div class="rv centro">
       <p class="eyebrow">A visão do dono</p>
@@ -768,7 +805,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="cena inv">
-      <div class="lado-txt rv"><span class="hora" aria-hidden="true">20h</span><p class="eyebrow">Fim do expediente</p><h2 class="h2">Você apaga a luz com o dia fechado.</h2><p class="txt">Receita do dia, comissão de cada barbeiro e a agenda de amanhã, prontas. Sem caderno e sem conta no fim da noite.</p></div>
+      <div class="lado-txt rv"><span class="hora" aria-hidden="true">20h</span><p class="eyebrow">Fim do expediente</p><h2 class="h2">Você apaga a luz com o dia fechado.</h2><p class="txt">Receita do dia, comissão de cada barbeiro e a agenda de amanhã, prontas. Sem caderno e sem conta no fim da noite.</p><a class="link-seta dia-cta" href="#testar">Testar isso na sua barbearia, 7 dias grátis</a></div>
       <div class="lado-img rv"><div class="palco"><img class="foto" src="assets/lp/pb.webp" alt="Retrato em preto e branco de um cliente de barba" width="863" height="1300" loading="lazy" decoding="async"><div class="veu esq"></div>
         <div class="um esq"><div class="phone "><img src="assets/lp/cel-cliente.webp" alt="Tela real: o cliente vê o próximo agendamento e confirma presença" width="600" height="1298" loading="lazy" decoding="async"></div></div></div></div>
     </div>
@@ -777,23 +814,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="recursos claro" id="recursos">
   <div class="wrap">
-    <div class="rv rec-topo"><h2 class="h2">Feito para quem vive o salão.</h2><p class="txt">Agenda, clientes, equipe e relatórios já vêm no plano. Pagamento online, fidelidade, avaliações e cupons entram quando a barbearia quiser.</p></div>
+    <div class="rv rec-topo"><h2 class="h2">Feito para quem vive a barbearia.</h2><p class="txt">Agenda, clientes, equipe e relatórios já vêm no plano. Pagamento online, fidelidade, avaliações e cupons entram quando a barbearia quiser.</p></div>
     <div class="mosaico rv">
       <div class="m1"><img class="foto" src="assets/lp/navalha.webp" alt="Barbeiro tatuado trabalhando com navalha" width="868" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Agenda online</strong><span>Link da barbearia com serviço, barbeiro e horário.</span></div></div>
       <div class="m2"><img class="foto" src="assets/lp/interior.webp" alt="Interior de barbearia com cadeiras e parede de tijolo" width="1300" height="864" loading="lazy" decoding="async"><div class="rot"><strong>Equipe e comissão</strong><span>Cada barbeiro com a sua porcentagem.</span></div></div>
-      <div class="m3 m-cel"><div class="phone "><img src="assets/lp/cel-avaliacao.webp" alt="Tela real: o cliente avalia o atendimento" width="600" height="1298" loading="lazy" decoding="async"></div></div>
-      <div class="m4"><img class="foto" src="assets/lp/secador.webp" alt="Barbeiro secando o cabelo de um cliente" width="867" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Avaliações</strong><span>O cliente avalia logo depois do corte.</span></div></div>
-      <div class="m5"><img class="foto" src="assets/lp/corte.webp" alt="Corte com tesoura em close" width="1040" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Clientes e fidelidade</strong><span>Histórico de cada cliente e pontos para ele voltar.</span></div></div>
-      <div class="m6 m-nb"><div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-clientes.webp" alt="Tela real: a lista de clientes da barbearia" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div></div>
+      <div class="m3 m-cel"><div class="phone "><img src="assets/lp/cel-avaliacao.webp" alt="Tela real: o cliente avalia o atendimento" width="600" height="1298" loading="lazy" decoding="async"></div><div class="rot"><strong>Avaliações</strong><span>O cliente avalia logo depois do corte.</span></div></div>
+      <div class="m4"><img class="foto" src="assets/lp/secador.webp" alt="Barbeiro secando o cabelo de um cliente" width="867" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Pagamento online</strong><span>Pix e cartão pelo link, quando a barbearia quiser.</span></div></div>
+      <div class="m5"><img class="foto" src="assets/lp/corte.webp" alt="Corte com tesoura em close" width="1040" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Fidelidade</strong><span>Pontos para o cliente voltar.</span></div></div>
+      <div class="m6 m-nb"><div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-clientes.webp" alt="Tela real: a lista de clientes da barbearia" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div><div class="rot"><strong>Clientes</strong><span>Quem veio, o que fez e quanto gastou.</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="pilares">
   <div class="wrap pil-grid">
-    <div class="rv"><div class="pil-foto"><img class="foto" src="assets/lp/tesoura.webp" alt="Tesoura de barbeiro em close" width="867" height="1300" loading="lazy" decoding="async"></div><strong>Montado pra sua operação</strong><p>A equipe monta o sistema com você e migra seus dados. Nada de se adaptar a um genérico.</p></div>
-    <div class="rv"><div class="pil-foto"><img class="foto" src="assets/lp/degrade.webp" alt="Degradê sendo finalizado" width="1000" height="667" loading="lazy" decoding="async"></div><strong>Feito pra barbearia</strong><p>Comanda, encaixe, comissão por barbeiro, fidelidade. Palavras e telas de quem vive o salão.</p></div>
-    <div class="rv"><div class="pil-foto"><img class="foto" src="assets/lp/salao.webp" alt="Barbearia com cadeiras alinhadas" width="1040" height="1300" loading="lazy" decoding="async"></div><strong>Atendimento próximo</strong><p>7 dias de teste acompanhados de perto, e suporte contínuo depois que a operação roda.</p></div>
+    <div class="rv"><svg class="pil-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5.2c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.5z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg><strong>Montado pra sua operação</strong><p>A Bella configura com você no primeiro acesso, e a equipe migra os seus dados. Nada de se adaptar a um sistema genérico.</p></div>
+    <div class="rv"><svg class="pil-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><path d="M9.5 8.6L20 18M9.5 15.4L20 6"/></svg><strong>Feito pra barbearia</strong><p>Comanda, encaixe, comissão por barbeiro, fidelidade. Palavras e telas de quem vive a barbearia.</p></div>
+    <div class="rv"><svg class="pil-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v9.5H10l-6 4z"/><path d="M8.5 11h7"/></svg><strong>Atendimento próximo</strong><p>7 dias de teste acompanhados de perto, e suporte contínuo depois que a operação roda.</p></div>
   </div>
 </section>
 
@@ -802,7 +839,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="h2 rv">Dúvidas de quem está chegando.</h2>
     <div class="faq-lista rv">
 <details><summary>Uso outro sistema hoje. Perco meus dados na migração?<span class="mais" aria-hidden="true"></span></summary><div class="ans"><p>Não. A migração é assistida pela equipe Conecta: clientes, serviços e histórico são trazidos pro CS Barber. Nos 7 dias de teste você pode rodar os dois em paralelo e virar a chave quando estiver confortável.</p></div></details>
-<details><summary>Em quanto tempo minha barbearia está rodando no CS Barber?<span class="mais" aria-hidden="true"></span></summary><div class="ans"><p>A configuração acontece junto com o início do teste: cadastro de serviços, barbeiros e clientes, mais o treinamento da equipe. A barbearia continua atendendo durante todo o processo.</p></div></details>
+<details><summary>Em quanto tempo minha barbearia está rodando no CS Barber?<span class="mais" aria-hidden="true"></span></summary><div class="ans"><p>A conta nasce na hora, assim que você confirma o cadastro, e o teste de 7 dias começa junto. No primeiro acesso a Bella configura com você serviços, barbeiros e horários, e a equipe Conecta acompanha pelo WhatsApp, migra os seus dados e treina quem vai usar. A barbearia continua atendendo durante todo o processo.</p></div></details>
 <details><summary>O teste de 7 dias tem custo ou compromisso?<span class="mais" aria-hidden="true"></span></summary><div class="ans"><p>Não. São 7 dias grátis, sem cartão de crédito, usando o sistema na operação real, com acompanhamento próximo da equipe, pra você decidir com uso e não com promessa. Se não seguir, a conta simplesmente para, sem cobrança.</p></div></details>
 <details><summary>Tenho mais de uma unidade. Funciona?<span class="mais" aria-hidden="true"></span></summary><div class="ans"><p>Funciona. O módulo Multi-Unidade reúne todas as unidades no mesmo painel, com visão consolidada e recorte por unidade, mantendo agenda, equipe e resultado separados onde precisa.</p></div></details>
 <details><summary>Funciona no celular?<span class="mais" aria-hidden="true"></span></summary><div class="ans"><p>Funciona. O acesso é pelo navegador, no celular e no computador, sem instalar nada. Você acompanha a barbearia inteira e cada barbeiro vê a própria agenda.</p></div></details>
@@ -823,13 +860,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="painel-txt">
           <p class="eyebrow">Teste grátis</p>
           <h2 class="cta-h">7 dias. Na sua cadeira.</h2>
-          <p class="painel-frase"><span data-frase="0" class="on">A gente acompanha o seu teste pelo WhatsApp, em horário comercial.</span><span data-frase="1">A agenda já nasce do tamanho da sua equipe.</span><span data-frase="2">No primeiro acesso, a Bella configura tudo com você.</span><span data-frase="3">7 dias grátis, sem cartão de crédito. Se não seguir, a conta para.</span></p>
+          <p class="painel-frase"><span data-frase="0" class="on">A gente acompanha o seu teste pelo WhatsApp, de segunda a sábado, das 8h às 18h.</span><span data-frase="1">A agenda já nasce do tamanho da sua equipe.</span><span data-frase="2">No primeiro acesso, a Bella configura tudo com você.</span><span data-frase="3">7 dias grátis, sem cartão de crédito. Se não seguir, a conta para.</span></p>
         </div>
       </div>
-      <p class="txt">Preencha e o sistema cria a sua barbearia na hora. A gente acompanha você pelo WhatsApp, em horário comercial.</p>
+      <p class="txt">Preencha e o sistema cria a sua barbearia na hora. A gente acompanha você pelo WhatsApp, de segunda a sábado, das 8h às 18h.</p>
       <ol class="passos">
         <li><span>1</span><div><strong>Você preenche</strong><em>Leva poucos minutos e cria a sua conta.</em></div></li>
-        <li><span>2</span><div><strong>Montamos com você</strong><em>Serviços, barbeiros, horários e seus dados.</em></div></li>
+        <li><span>2</span><div><strong>A Bella configura com você</strong><em>Serviços, barbeiros e horários. A equipe migra os seus dados.</em></div></li>
         <li><span>3</span><div><strong>7 dias na operação real</strong><em>Sem cartão de crédito. Se não seguir, a conta para.</em></div></li>
       </ol>
       <div class="previa" aria-hidden="true">
@@ -920,7 +957,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              versão do texto e IP. Deduzir o aceite de um clique em "Começar meu teste" seria
              registrar como declaração da pessoa algo que ela não declarou. A caixa nasce
              desmarcada e o botão só liga com ela marcada. -->
-        <label class="aceite"><input type="checkbox" id="f-termos" name="termos"><i aria-hidden="true"></i><span>Li e aceito os <a href="https://csbarber.conectasolucoes.ia.br/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="https://csbarber.conectasolucoes.ia.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+        <label class="aceite"><input type="checkbox" id="f-termos" name="termos"><i aria-hidden="true"></i><span>Li e aceito os <a href="https://csbarber.conectasolucoes.ia.br/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="https://csbarber.conectasolucoes.ia.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><span class="err-termos" id="e-termos" role="alert" hidden>Marque a caixa acima para aceitar os termos e criar a sua conta.</span>
         <div class="passo-fim"><button type="button" class="voltar" data-ir="2" aria-label="Voltar"><svg><use href="#arrow"/></svg></button><button class="btn" type="submit" disabled aria-describedby="aviso-dados">Confirmar e criar <svg><use href="#check"/></svg></button></div>
         <!-- Aviso de dados (LGPD): descreve o fluxo que existe de verdade, e ele
              mudou em 22/10/2026. Agora o envio CRIA a conta da barbearia no
@@ -934,7 +971,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ou"><span>ou</span></div>
         <a class="wa-link escape" href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20prefiro%20conversar%20antes%20de%20preencher%20o%20formul%C3%A1rio" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Prefiro conversar no WhatsApp</span></a>
         <noscript><p class="nojs">Este formulário precisa de JavaScript para montar a sua mensagem. <a href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20quero%20testar%20o%20CS%20Barber%20por%207%20dias." target="_blank" rel="noopener">Fale direto no WhatsApp</a> e a gente monta o seu teste por lá.</p></noscript>
-        <small class="hor">Atendimento de segunda a sábado.</small>
+        <small class="hor">Atendimento de segunda a sábado, das 8h às 18h.</small>
       </form>
       <div class="thanks" role="status" aria-live="polite">
         <svg><use href="#check"/></svg>
@@ -966,7 +1003,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="dock" role="complementary" aria-label="Ação rápida">
   <div class="dock-txt"><b>Teste 7 dias</b><span>Sem cartão de crédito</span></div>
-  <a class="btn-claro" href="#testar">Quero testar</a>
+  <div class="dock-acoes"><button type="button" class="dock-wa" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg></button><a class="btn-claro" href="#testar">Testar grátis</a></div>
 </div>
 
 <!-- WhatsApp flutuante (05/11/2026). Sem JavaScript é um link direto para o
@@ -1396,11 +1433,20 @@ if(RM.matches){
   btSeguir.addEventListener('click',()=>{if(confere(atual))ir(atual+1)});
   btVoltar.addEventListener('click',()=>ir(atual-1));
   box.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b&&!b.disabled)ir(+b.dataset.ir)});
+  /* O aceite (22/12/2026, avaliação do Impeccable: "botão desligado sem dizer por quê"). O botão
+     nasce desligado no HTML, pelo motivo do comentário lá embaixo (sem script, o Enter mandava os
+     dados na URL), e aqui ele LIGA. Quem responde pelo aceite passa a ser este escutador: sem a
+     caixa marcada nada sai, e a mensagem diz o que falta, ao lado da caixa. */
+  const caixaTermos=form.querySelector('#f-termos'),erroTermos=document.getElementById('e-termos');
+  const marcaTermos=ruim=>{if(!erroTermos)return;erroTermos.hidden=!ruim;caixaTermos.setAttribute('aria-invalid',ruim?'true':'false')};
+  if(caixaTermos)caixaTermos.addEventListener('change',()=>{if(caixaTermos.checked)marcaTermos(false)});
   form.addEventListener('submit',e=>{
     if(atual<passos.length-1){e.preventDefault();e.stopImmediatePropagation();btSeguir.click();return}
     for(let i=0;i<passos.length-1;i++){
       if(!doPasso(i).every(r=>r.ok())){e.preventDefault();e.stopImmediatePropagation();ir(i);confere(i);return}
     }
+    if(caixaTermos&&!caixaTermos.checked){e.preventDefault();e.stopImmediatePropagation();marcaTermos(true);caixaTermos.focus();return}
+    try{sessionStorage.removeItem(GUARDA)}catch(_){}
   });
   /* Vale também com o foco num cartão de opção (unidades, equipe, interesses): sem isso a dica
      "ou aperte Enter" mentia no passo dos interesses. O botão de enviar mora no último passo e nasce desligado, e o Enter de um formulário só
@@ -1413,6 +1459,28 @@ if(RM.matches){
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('vendo-form',e.isIntersecting)),{rootMargin:'0px 0px -20% 0px'}).observe(box);
   }
+  /* O QUE FOI DIGITADO FICA NA ABA (22/12/2026, avaliação do Impeccable: quem saía para conferir
+     um número no WhatsApp e voltava, ou recarregava a página, achava o formulário vazio). Só na
+     sessionStorage, que morre com a aba, e só o que a pessoa escreveu aqui: nada vai a servidor
+     nenhum por causa disto. O aceite NUNCA é guardado: ele tem de ser marcado de novo, na hora. */
+  const GUARDA='csb-lp-form';
+  const CAMPOS_TEXTO=['nome','email','wpp','barbearia','outro','qual','cupom'];
+  const guardar=()=>{try{
+    const d={};CAMPOS_TEXTO.forEach(n=>{const c=form.elements[n];if(c&&c.value)d[n]=c.value});
+    ['unidades','barbeiros','usa'].forEach(n=>{const c=form.querySelector('input[name="'+n+'"]:checked');if(c)d[n]=c.value});
+    d.interesse=[...form.querySelectorAll('input[name="interesse"]:checked')].map(c=>c.value);
+    sessionStorage.setItem(GUARDA,JSON.stringify(d));
+  }catch(_){}};
+  try{
+    const d=JSON.parse(sessionStorage.getItem(GUARDA)||'null');
+    if(d){
+      CAMPOS_TEXTO.forEach(n=>{const c=form.elements[n];if(c&&typeof d[n]==='string'&&!c.value){c.value=d[n];c.dispatchEvent(new Event('input',{bubbles:true}))}});
+      ['unidades','barbeiros','usa'].forEach(n=>{if(!d[n])return;const c=[...form.querySelectorAll('input[name="'+n+'"]')].find(r=>r.value===d[n]);if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}});
+      (Array.isArray(d.interesse)?d.interesse:[]).forEach(v=>{const c=[...form.querySelectorAll('input[name="interesse"]')].find(r=>r.value===v);if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}});
+      if(cupomCampo&&cupomCampo.value)cupomCampo.closest('details').open=true;
+    }
+  }catch(_){}
+  form.addEventListener('input',guardar);form.addEventListener('change',guardar);
   /* A PRÉVIA ao lado (QuickBooks e HoneyBook mostram o que está sendo montado enquanto se
      preenche). Só desenha o que a pessoa digitou: o link é uma aproximação do endereço que o
      sistema gera pelo nome, e por isso a caixa diz "tomando forma", não "o seu link". */
@@ -1581,7 +1649,7 @@ if(RM.matches){
      caixa marcada transformaria "não declarou" em "declarou". */
   const termos=form.querySelector('#f-termos');
   const botaoEnviar=form.querySelector('button[type="submit"]');
-  const sincronizarEnvio=()=>{botaoEnviar.disabled=!termos.checked};
+  const sincronizarEnvio=()=>{botaoEnviar.disabled=false}; /* liga; quem confere o aceite é o envio, acima, com a mensagem ao lado da caixa */
   termos.addEventListener('change',sincronizarEnvio);
   sincronizarEnvio();
 
@@ -1666,7 +1734,7 @@ if(RM.matches){
         end=document.querySelector('#testar');
   if(!dock||!hero)return;
   let past=false,atEnd=false;
-  const upd=()=>dock.classList.toggle('show',past&&!atEnd);
+  const upd=()=>{const v=past&&!atEnd;dock.classList.toggle('show',v);document.body.classList.toggle('com-dock',v)};const dw=dock.querySelector('.dock-wa'),fb=document.getElementById('wa-fab');if(dw&&fb)dw.addEventListener('click',()=>fb.click());
   new IntersectionObserver(([e])=>{past=!e.isIntersecting&&e.boundingClientRect.top<0;upd()},{threshold:0}).observe(hero);
   if(end)new IntersectionObserver(([e])=>{atEnd=e.isIntersecting;upd()},{threshold:.2}).observe(end);
 })();
