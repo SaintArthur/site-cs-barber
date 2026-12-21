@@ -543,6 +543,40 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 .fgrid>.passo-tit+.passo-sub{margin-top:-12px}
 @media(max-width:560px){.dica-enter{display:none!important}}
 .previa-link i{font-style:normal;color:var(--faint);margin-right:4px}
+/* PAINEL DE FOTO ao lado do formulário (21/12/2026, referência Jobber escolhida pelo Rayan) */
+.painel{position:relative;border-radius:24px;overflow:hidden;min-height:240px;background:#0b0d10;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.painel-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform 6s ease-out}
+.painel-img.on{opacity:1;transform:scale(1)}
+.painel-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.1) 30%,rgba(11,13,16,.55) 60%,rgba(11,13,16,.95))}
+.painel-txt{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:inherit;height:100%;padding:clamp(22px,3vw,36px)}
+.painel .cta-h{font-size:clamp(40px,4.6vw,68px);line-height:.95}
+.painel-frase{display:grid;font-size:16px;color:var(--text-2);max-width:34ch}
+.painel-frase span{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.painel-frase span.on{opacity:1;transform:none}
+.cta-txt{gap:22px}
+@media(min-width:961px){
+  .painel{min-height:560px}
+  .cta-txt>.txt{display:none}
+  .previa{margin:-150px 0 0 auto;width:min(380px,88%);position:relative;z-index:1}
+  .previa-rot{justify-content:flex-end;color:var(--text-2)}
+  .previa-card{transform:rotate(2deg);background:linear-gradient(160deg,rgba(31,123,160,.22),rgba(19,22,26,.96) 55%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+@media(max-width:960px){.painel{min-height:300px}}
+@media(max-width:560px){.painel{min-height:260px}.painel .cta-h{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.painel-img,.painel-frase span{transition:none}.painel-img.on{transform:none}}
+@media(min-width:961px){
+  .cta-in{align-items:stretch}
+  .cta-txt{position:relative;top:auto}
+  .painel{flex:1;min-height:640px}
+  .painel-veu{background:linear-gradient(180deg,rgba(11,13,16,.92),rgba(11,13,16,.35) 38%,rgba(11,13,16,.25) 55%,rgba(11,13,16,.9))}
+  .painel-txt{justify-content:flex-start}
+  .previa{position:absolute;left:28px;right:28px;bottom:28px;margin:0;width:auto;z-index:1}
+  .previa-rot{justify-content:flex-start}
+  .previa-card{max-width:none;transform:none}
+}
+.cta-txt>.txt{display:none}
+@media(max-width:960px){.painel{min-height:400px}}
+@media(max-width:560px){.painel{min-height:380px}}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -748,8 +782,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="cta-veu" aria-hidden="true"></div>
   <div class="wrap cta-in">
     <div class="cta-txt">
-      <p class="eyebrow">Teste grátis</p>
-      <h2 class="cta-h">7 dias. Na sua cadeira.</h2>
+      <div class="painel">
+        <img class="painel-img on" src="assets/lp/navalha.webp" alt="Barbeiro acertando a barba de um cliente com a navalha" width="868" height="1300" loading="lazy" decoding="async" data-foto="0"><img class="painel-img" src="assets/lp/tesoura.webp" alt="Barbeiro cortando com pente e tesoura" width="867" height="1300" loading="lazy" decoding="async" data-foto="1"><img class="painel-img" src="assets/lp/corte.webp" alt="Cliente na cadeira durante o corte" width="1040" height="1300" loading="lazy" decoding="async" data-foto="2"><img class="painel-img" src="assets/lp/pb.webp" alt="Barbeiro finalizando a barba, em preto e branco" width="863" height="1300" loading="lazy" decoding="async" data-foto="3">
+        <div class="painel-veu" aria-hidden="true"></div>
+        <div class="painel-txt">
+          <p class="eyebrow">Teste grátis</p>
+          <h2 class="cta-h">7 dias. Na sua cadeira.</h2>
+          <p class="painel-frase"><span data-frase="0" class="on">A gente acompanha o seu teste pelo WhatsApp, em horário comercial.</span><span data-frase="1">A agenda já nasce do tamanho da sua equipe.</span><span data-frase="2">No primeiro acesso, a Bella configura tudo com você.</span><span data-frase="3">7 dias grátis, sem cartão de crédito. Se não seguir, a conta para.</span></p>
+        </div>
+      </div>
       <p class="txt">Preencha e o sistema cria a sua barbearia na hora. A gente acompanha você pelo WhatsApp, em horário comercial.</p>
       <ol class="passos">
         <li><span>1</span><div><strong>Você preenche</strong><em>Leva poucos minutos e cria a sua conta.</em></div></li>
@@ -1306,6 +1347,9 @@ if(RM.matches){
     });
     const conta=document.getElementById('conta-passo');
     if(conta)conta.textContent='Passo '+(i+1)+' de '+passos.length;
+    /* a foto e a frase do lado acompanham o passo (referência: Jobber) */
+    document.querySelectorAll('.painel [data-foto]').forEach(f=>f.classList.toggle('on',+f.dataset.foto===i));
+    document.querySelectorAll('.painel [data-frase]').forEach(f=>f.classList.toggle('on',+f.dataset.frase===i));
     passos[i].classList.remove('entra');void passos[i].offsetWidth;passos[i].classList.add('entra');
     btVoltar.hidden=i===0||i===passos.length-1;
     btSeguir.hidden=i===passos.length-1;
