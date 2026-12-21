@@ -537,6 +537,7 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 @media(prefers-reduced-motion:reduce){.passo.entra,.previa-mods li,.pisca,.previa-rot .ponto{animation:none}.previa-card{transform:none}}
 .fgrid>.passo-tit+.passo-sub{margin-top:-12px}
 @media(max-width:560px){.dica-enter{display:none!important}}
+.previa-link i{font-style:normal;color:var(--faint);margin-right:4px}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -753,7 +754,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="previa" aria-hidden="true">
         <p class="previa-rot"><span class="ponto"></span>Sua barbearia, tomando forma</p>
         <div class="previa-card">
-          <div class="previa-topo"><span class="previa-logo" data-p="ini">B</span><div class="previa-nome"><strong data-p="barb" data-vazio="Sua barbearia">Sua barbearia</strong><span class="previa-link">csbarber.conectasolucoes.ia.br/b/<b data-p="slug">sua-barbearia</b></span></div></div>
+          <div class="previa-topo"><span class="previa-logo" data-p="ini">B</span><div class="previa-nome"><strong data-p="barb" data-vazio="Sua barbearia">Sua barbearia</strong><span class="previa-link"><i>Link sugerido</i> csbarber.conectasolucoes.ia.br/b/<b data-p="slug">sua-barbearia</b></span></div></div>
           <dl class="previa-dados">
             <div><dt>Dono</dt><dd data-p="nome" data-vazio="—">—</dd></div>
             <div><dt>Unidades</dt><dd data-p="uni" data-vazio="—">—</dd></div>
@@ -1317,11 +1318,12 @@ if(RM.matches){
       if(!doPasso(i).every(r=>r.ok())){e.preventDefault();e.stopImmediatePropagation();ir(i);confere(i);return}
     }
   });
-  /* O botão de enviar mora no último passo e nasce desligado, e o Enter de um formulário só
+  /* Vale também com o foco num cartão de opção (unidades, equipe, interesses): sem isso a dica
+     "ou aperte Enter" mentia no passo dos interesses. O botão de enviar mora no último passo e nasce desligado, e o Enter de um formulário só
      envia pelo primeiro botão de enviar: nos passos do meio o Enter não faria nada. Aqui ele
      avança, como o Continuar. */
   form.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&atual<passos.length-1&&e.target.matches('input:not([type=checkbox]):not([type=radio])')){e.preventDefault();btSeguir.click()}
+    if(e.key==='Enter'&&atual<passos.length-1&&e.target.matches('input')){e.preventDefault();btSeguir.click()}
   });
   /* A faixa "Quero testar" do celular cobria o próprio formulário: some enquanto ele está à vista. */
   if('IntersectionObserver' in window){
@@ -1337,7 +1339,7 @@ if(RM.matches){
     const poe=(el,v)=>{const t=v||el.dataset.vazio||'';if(el.textContent!==t){el.textContent=t;el.classList.toggle('cheio',!!v);el.classList.remove('pisca');void el.offsetWidth;if(v)el.classList.add('pisca')}};
     const atualizar=()=>{
       const b=form.barbearia.value.trim();
-      poe(p('barb'),b);p('slug').textContent=slug(b)||'sua-barbearia';
+      poe(p('barb'),b);p('slug').textContent=slug(b).length>=3?slug(b):'sua-barbearia';
       p('ini').textContent=(b[0]||'B').toUpperCase();previa.classList.toggle('com-nome',!!b);
       poe(p('nome'),form.nome.value.trim());
       const u=form.querySelector('input[name="unidades"]:checked'),t=form.querySelector('input[name="barbeiros"]:checked');
