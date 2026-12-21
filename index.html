@@ -279,7 +279,7 @@ section[id]{scroll-margin-top:72px}
 .lead-form .btn svg{width:18px;height:18px;transition:transform .2s}
 .lead-form .btn:hover:not(:disabled){background:#fff;transform:translateY(-1px)}
 .lead-form .btn:hover:not(:disabled) svg{transform:translateX(4px)}
-.lead-form .btn:disabled{opacity:.4;cursor:not-allowed}
+.lead-form .btn:disabled{opacity:.62;cursor:not-allowed}
 .lead-form small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:14px}
 .wa-link{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:52px;border-radius:999px;border:1px solid var(--line-2);color:var(--text);text-decoration:none;font-weight:500;font-size:15px;transition:border-color .2s}
 .wa-link:hover{border-color:var(--azul-ink);color:var(--text)}
@@ -334,6 +334,62 @@ section[id]{scroll-margin-top:72px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1!important;transform:none!important}
 }
+/* formulário no desenho aprovado (21/12/2026) */
+.form-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.form-topo .fsub{margin:0;padding:0;border:0}
+.chips label{padding:0 16px}
+.chips label:focus-within{outline:2px solid var(--azul-ink);outline-offset:2px}
+.radios.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.radios.seg label{min-width:0;padding:0 8px;text-align:center}
+@media(max-width:420px){.radios.seg:has(label:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+.radios label:focus-within{outline:2px solid var(--azul-ink);outline-offset:2px}
+.fset[data-erro] .radios label,.fset[data-erro] .chips label{border-color:#c8323a}
+.cupom{grid-column:1/-1}
+.cupom summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--azul-ink);min-height:44px}
+.cupom summary::-webkit-details-marker{display:none}
+.cupom summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:14px;line-height:1}
+.cupom[open] summary::before{content:"–"}
+.cupom .f{margin-top:6px}
+.lead-form .ou{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--faint);font-size:13px}
+.lead-form .ou::before,.lead-form .ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead-form .wa-link{margin-top:14px}
+.lead-form small.hor{text-align:center;margin-top:10px}
+.lead-form #aviso-dados{font-size:12px}
+/* logo */
+.marca{display:inline-flex;align-items:center;gap:10px}
+.marca img{width:30px;height:auto;flex:none}
+.rod-logo{width:92px;height:auto}
+/* Bella */
+.bella{position:relative;padding-block:clamp(90px,11vw,150px);overflow:hidden;background:radial-gradient(60% 70% at 78% 50%,rgba(31,123,160,.18),transparent 70%),var(--bg)}
+.bella-in{display:flex;flex-wrap:wrap;gap:clamp(48px,7vw,96px);align-items:center}
+.bella-txt{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.bella-lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:8px}
+@media(max-width:560px){.bella-lista{grid-template-columns:1fr}}
+.bella-lista li{display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--line)}
+.bella-lista strong{font-size:17px}
+.bella-lista span{color:var(--muted);font-size:15px;line-height:1.5}
+.bella-cel{flex:0 1 380px;min-width:0;display:flex;justify-content:center}
+.chat{width:min(360px,100%);background:var(--bg-2);border:1px solid var(--line-2);border-radius:40px;padding:14px;box-shadow:0 50px 100px -30px rgba(0,0,0,.95),0 0 0 6px #050607}
+.chat-in{background:#f4f5f7;color:#16181c;border-radius:28px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
+.chat-topo{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #e1e4e8}
+.chat-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1f7ba0,#7cc4e0);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.chat-topo b{display:block;font-size:15px}.chat-topo i{font-style:normal;font-size:12px;color:#5a6270}
+.bal{max-width:86%;padding:10px 14px;border-radius:18px}
+.bal.ela{background:#fff;border:1px solid #e1e4e8;border-bottom-left-radius:6px;align-self:flex-start}
+.bal.eu{background:#1f7ba0;color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.cartao-b{background:#fff;border:1px solid #e1e4e8;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cartao-b header{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.cartao-b header em{font-style:normal;font-weight:600;font-size:12px;color:#a35d00;display:inline-flex;align-items:center;gap:6px}
+.cartao-b header em::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.cartao-b dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;background:#f4f5f7;border-radius:10px;padding:10px 12px}
+.cartao-b dt{color:#5a6270}.cartao-b dd{font-weight:600}
+.cartao-b .acoes{display:flex;justify-content:flex-end;gap:8px}
+.cartao-b .acoes span{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid #d5d9df}
+.cartao-b .acoes span:last-child{background:#1f7ba0;border-color:#1f7ba0;color:#fff}
+.chip-b{align-self:flex-start;font-size:13px;font-weight:600;color:#1f7ba0;border:1px solid #b7dceb;background:#eef7fb;border-radius:999px;padding:7px 12px}
+
+.marca{white-space:nowrap}.nav-cta{white-space:nowrap}
+@media(max-width:420px){.marca{font-size:16px;gap:8px}.marca img{width:26px}.nav-cta{font-size:13px;padding:0 14px;min-height:40px}}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -375,9 +431,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="marca" href="#top" aria-label="CS Barber, início">CS BARBER</a>
+    <a class="marca" href="#top" aria-label="CS Barber, início"><img src="assets/lp/cs-barber-marca.svg" alt="" width="30" height="32">CS BARBER</a>
     <ul>
       <li><a href="#telas">O sistema</a></li>
+      <li><a href="#bella">Bella</a></li>
       <li><a href="#dia">Um dia</a></li>
       <li><a href="#recursos">Recursos</a></li>
       <li><a href="#faq">Dúvidas</a></li>
@@ -430,6 +487,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="vitrine-aparelhos rv">
       <div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-negocio.webp" alt="Tela real do CS Barber no computador: painel Negócio com a receita dos últimos 7 dias, os próximos agendamentos e os barbeiros em destaque" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div>
       <div class="phone vitrine-cel flut"><img src="assets/lp/cel-negocio.webp" alt="Tela real do painel Negócio no celular" width="600" height="1298" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bella" id="bella">
+  <div class="wrap bella-in">
+    <div class="bella-txt rv">
+      <p class="eyebrow">Onboarding guiado pela Bella</p>
+      <h2 class="h2">Você conversa. A Bella deixa a barbearia pronta.</h2>
+      <p class="txt">No primeiro acesso, a Bella, assistente do CS Barber, conduz a configuração numa conversa. Você diz o que já sabe da barbearia, ela entende e mostra um cartão para você conferir antes de gravar.</p>
+      <ul class="bella-lista">
+        <li><strong>Dados pelo CNPJ</strong><span>Digite o CNPJ e ela traz endereço e telefone do cadastro da Receita.</span></li>
+        <li><strong>Serviços pela foto da tabela</strong><span>Fotografe a tabela de preços e ela monta a lista de serviços.</span></li>
+        <li><strong>Equipe e horários numa frase</strong><span>"Pedro de terça a sábado, das 10 às 19" vira a escala dele.</span></li>
+        <li><strong>Você confere tudo</strong><span>Nada é gravado sem o seu Registrar, e o último passo tem Desfazer.</span></li>
+      </ul>
+    </div>
+    <div class="bella-cel rv">
+      <div class="chat" role="img" aria-label="Exemplo de conversa com a Bella: o dono diz o horário de funcionamento e ela mostra um cartão para conferir">
+        <div class="chat-in" aria-hidden="true">
+          <div class="chat-topo"><span class="chat-av">B</span><div><b>Bella</b><i>Configurando a sua barbearia</i></div></div>
+          <div class="bal ela">Que dias e em que horário a barbearia abre?</div>
+          <div class="bal eu">De terça a sábado, das 9 às 19. Almoço das 12 às 13.</div>
+          <div class="cartao-b">
+            <header>Funcionamento<em>Para conferir</em></header>
+            <dl><dt>Dias</dt><dd>Terça a sábado</dd><dt>Horário</dt><dd>09:00 às 19:00</dd><dt>Pausa</dt><dd>12:00 às 13:00</dd></dl>
+            <div class="acoes"><span>Corrigir</span><span>Registrar</span></div>
+          </div>
+          <div class="bal ela">Agora os serviços. Pode mandar uma foto da tabela de preços.</div>
+          <span class="chip-b">Foto da tabela de preços</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -513,8 +602,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ol>
     </div>
     <div class="lead-form" id="leadbox">
-      <p class="fh">Comece o seu teste</p>
-      <p class="fsub">Todos os campos são obrigatórios, menos o cupom.</p>
+      <div class="form-topo"><p class="fh">Comece seu teste</p><p class="fsub">Leva cerca de um minuto</p></div>
       <form id="lead" novalidate>
         <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;font-size:16px" aria-hidden="true">
         <div class="fgrid">
@@ -522,21 +610,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="f"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@suabarbearia.com"><span class="err" id="e-email">Informe um e-mail válido.</span></div>
           <div class="f"><label for="f-wpp">WhatsApp</label><input id="f-wpp" name="wpp" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(27) 90000-0000"><span class="err" id="e-wpp">Informe um celular ou fixo com DDD. De fora do Brasil, comece com + e o código do país.</span></div>
           <div class="f"><label for="f-barb">Nome da barbearia</label><input id="f-barb" name="barbearia" autocomplete="organization" required placeholder="Ex.: Barbearia do Léo"><span class="err" id="e-barb">Informe o nome da barbearia.</span></div>
-          <div class="f"><label for="f-uni">Quantas unidades</label>
-            <select id="f-uni" name="unidades" required><option value="" selected>Selecione</option><option>1</option><option>2</option><option>3 ou mais</option></select><span class="err" id="e-uni">Selecione quantas unidades você tem.</span></div>
-          <div class="f"><label for="f-time">Quantos barbeiros</label>
-            <select id="f-time" name="barbeiros" required><option value="" selected>Selecione</option><option>Só eu</option><option>2 a 4</option><option>5 a 9</option><option>10 ou mais</option></select><span class="err" id="e-time">Selecione quantos barbeiros atendem hoje.</span></div>
+          <fieldset class="fset" id="fs-uni">
+            <legend>Quantas unidades</legend>
+            <div class="radios seg"><label><input type="radio" name="unidades" value="1"><span>1</span></label><label><input type="radio" name="unidades" value="2"><span>2</span></label><label><input type="radio" name="unidades" value="3 ou mais"><span>3 ou mais</span></label></div>
+            <span class="err" id="e-uni">Escolha quantas unidades você tem.</span>
+          </fieldset>
+          <fieldset class="fset" id="fs-time">
+            <legend>Quantos barbeiros atendem hoje</legend>
+            <div class="radios seg"><label><input type="radio" name="barbeiros" value="Só eu"><span>Só eu</span></label><label><input type="radio" name="barbeiros" value="2 a 4"><span>2 a 4</span></label><label><input type="radio" name="barbeiros" value="5 a 9"><span>5 a 9</span></label><label><input type="radio" name="barbeiros" value="10 ou mais"><span>10 ou mais</span></label></div>
+            <span class="err" id="e-time">Escolha quantos barbeiros atendem hoje.</span>
+          </fieldset>
 
           <fieldset class="fset" id="fs-interesse">
             <legend>O que mais te interessa</legend>
             <div class="chips">
-              <label><input type="checkbox" role="switch" name="interesse" value="Agendamento online"><i aria-hidden="true"></i>Agendamento online</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Pagamento online (Pix/cartão)"><i aria-hidden="true"></i>Pagamento online (Pix/cartão)</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Programa de fidelidade"><i aria-hidden="true"></i>Programa de fidelidade</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Avaliações no Google"><i aria-hidden="true"></i>Avaliações no Google</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Gestão de mais de uma unidade"><i aria-hidden="true"></i>Gestão de mais de uma unidade</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Relatórios e financeiro"><i aria-hidden="true"></i>Relatórios e financeiro</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Outro" id="chk-outro"><i aria-hidden="true"></i>Outro</label>
+              <label><input type="checkbox" role="switch" name="interesse" value="Agendamento online">Agendamento online</label>
+              <label><input type="checkbox" role="switch" name="interesse" value="Pagamento online (Pix/cartão)">Pagamento online (Pix/cartão)</label>
+              <label><input type="checkbox" role="switch" name="interesse" value="Programa de fidelidade">Programa de fidelidade</label>
+              <label><input type="checkbox" role="switch" name="interesse" value="Avaliações no Google">Avaliações no Google</label>
+              <label><input type="checkbox" role="switch" name="interesse" value="Gestão de mais de uma unidade">Gestão de mais de uma unidade</label>
+              <label><input type="checkbox" role="switch" name="interesse" value="Relatórios e financeiro">Relatórios e financeiro</label>
+              <label><input type="checkbox" role="switch" name="interesse" value="Outro" id="chk-outro">Outro</label>
             </div>
             <span class="err" id="e-interesse">Escolha ao menos uma opção.</span>
             <div class="f full" id="wrap-outro" hidden style="margin-top:12px">
@@ -565,7 +659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                NÃO impede a conta de nascer: o sistema cria a barbearia e avisa na tela de
                definir senha. Conferir o código antes de enviar exigiria liberar este domínio no
                CORS do sistema, que é mudança de produção e ainda não foi autorizada. -->
-          <div class="f full"><label for="f-cupom">Cupom de parceiro</label><input id="f-cupom" name="cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div>
+          <details class="cupom full"><summary>Tenho um cupom de parceiro</summary><div class="f"><label for="f-cupom">Cupom de parceiro</label><input id="f-cupom" name="cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div></details>
         </div>
         <!-- ACEITE EXPLÍCITO, e não "ao enviar você concorda" (22/10/2026).
              Este envio passou a CRIAR a conta, e o sistema grava o aceite como prova: data,
@@ -573,15 +667,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              registrar como declaração da pessoa algo que ela não declarou. A caixa nasce
              desmarcada e o botão só liga com ela marcada. -->
         <label class="aceite"><input type="checkbox" role="switch" id="f-termos" name="termos"><i aria-hidden="true"></i><span>Li e aceito os <a href="https://csbarber.conectasolucoes.ia.br/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="https://csbarber.conectasolucoes.ia.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
-        <button class="btn btn-gold" type="submit" disabled aria-describedby="aviso-dados">Começar meu teste grátis <svg><use href="#arrow"/></svg></button>
+        <button class="btn" type="submit" disabled aria-describedby="aviso-dados">Começar meu teste grátis <svg><use href="#arrow"/></svg></button>
         <!-- Aviso de dados (LGPD): descreve o fluxo que existe de verdade, e ele
              mudou em 22/10/2026. Agora o envio CRIA a conta da barbearia no
              sistema, além de registrar o lead no webhook. Dizer que "abre o
              WhatsApp" seria descrever um caminho que não acontece mais. -->
         <small id="aviso-dados">Ao enviar, criamos a conta da sua barbearia no CS Barber com estes dados e levamos você direto para ela. Eles também ficam registrados com a Conecta Soluções, que usa seu contato só para falar deste pedido, como prevê a LGPD.</small>
-        <a class="wa-link escape" href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20prefiro%20conversar%20antes%20de%20preencher%20o%20formul%C3%A1rio" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Prefere conversar primeiro? <u>Chama no WhatsApp.</u></span></a>
+        <div class="ou"><span>ou</span></div>
+        <a class="wa-link escape" href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20prefiro%20conversar%20antes%20de%20preencher%20o%20formul%C3%A1rio" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Prefiro conversar no WhatsApp</span></a>
         <noscript><p class="nojs">Este formulário precisa de JavaScript para montar a sua mensagem. <a href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20quero%20testar%20o%20CS%20Barber%20por%207%20dias." target="_blank" rel="noopener">Fale direto no WhatsApp</a> e a gente monta o seu teste por lá.</p></noscript>
-        <small>Atendimento de segunda a sábado.</small>
+        <small class="hor">Atendimento de segunda a sábado.</small>
       </form>
       <div class="thanks" role="status" aria-live="polite">
         <svg><use href="#check"/></svg>
@@ -599,7 +694,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer class="rodape">
   <div class="wrap rod-in">
-    <span class="marca">CS BARBER</span>
+    <img class="rod-logo" src="assets/cs-barber-logo.svg" alt="CS Barber" width="92" height="98" loading="lazy">
     <ul>
       <li><a href="#telas">O sistema</a></li>
       <li><a href="#faq">Dúvidas</a></li>
@@ -852,7 +947,7 @@ if(RM.matches){
   const limparCupom=v=>String(v||'').trim().toUpperCase().replace(/\s+/g,'');
   try{
     const daUrl=limparCupom(new URLSearchParams(location.search).get('cupom'));
-    if(cupomCampo&&/^[A-Z0-9-]{4,30}$/.test(daUrl))cupomCampo.value=daUrl;
+    if(cupomCampo&&/^[A-Z0-9-]{4,30}$/.test(daUrl)){cupomCampo.value=daUrl;cupomCampo.closest('details').open=true}
   }catch(e){}
   /* DDD de 11 a 99; celular é 9 mais 8 dígitos e fixo começa de 2 a 8. Fica
      aqui em cima porque a normalização logo abaixo também usa. */
@@ -951,8 +1046,8 @@ if(RM.matches){
     {campos:[form.email],    aviso:'e-email', ok:()=>RE_EMAIL.test(form.email.value.trim())},
     {campos:[tel],           aviso:'e-wpp',   ok:()=>{const c=comDDI(tel.value);return c?(c.br?true:intlOk(c.intl)):RE_TEL.test(soDigitos(tel.value))}},
     {campos:[form.barbearia],aviso:'e-barb',  ok:()=>form.barbearia.value.trim().length>=2},
-    {campos:[form.unidades], aviso:'e-uni',   ok:()=>form.unidades.value!==''},
-    {campos:[form.barbeiros],aviso:'e-time',  ok:()=>form.barbeiros.value!==''},
+    {campos:[...form.querySelectorAll('input[name="unidades"]')], aviso:'e-uni', caixa:document.getElementById('fs-uni'), ok:()=>form.unidades.value!==''},
+    {campos:[...form.querySelectorAll('input[name="barbeiros"]')],aviso:'e-time', caixa:document.getElementById('fs-time'), ok:()=>form.barbeiros.value!==''},
     {campos:chks,            aviso:'e-interesse',caixa:document.getElementById('fs-interesse'),
                              ok:()=>chks.some(c=>c.checked)},
     {campos:[campoOutro],    aviso:'e-outro', ok:()=>!chkOutro.checked||campoOutro.value.trim().length>=2},
