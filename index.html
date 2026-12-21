@@ -585,6 +585,12 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 }
 .painel-frase span{text-shadow:0 1px 12px rgba(0,0,0,.8)}
 @media(min-width:961px){.painel-veu{background:linear-gradient(180deg,rgba(11,13,16,.94),rgba(11,13,16,.72) 42%,rgba(11,13,16,.2) 62%,rgba(11,13,16,.9))}}
+/* SEÇÕES CLARAS (21/12/2026, Rayan: "tem muito preto de fundo, alterna isso, equilibra").
+   As claras redefinem os tokens, então o que já usa var() vira papel sozinho. */
+.claro{--bg:#f4f3f0;--bg-2:#ebe9e5;--card:#fff;--line:#dedbd5;--line-2:#cdc9c2;--text:#121417;--text-2:#3b4048;--muted:#5b616b;--faint:#8b9099;--azul-ink:#17658a;background:var(--bg);color:var(--text);border-top:0}
+.bella.claro{background:radial-gradient(60% 70% at 78% 50%,rgba(31,123,160,.12),transparent 70%),var(--bg)}
+.claro .mosaico>div:has(>.foto){--text:#eceef1;--text-2:#b2b8c0;--muted:#c9ced4;color:var(--text)}
+.claro .mosaico>div:not(:has(>.foto)){background:var(--bg-2)}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -665,7 +671,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="manifesto">
+<section class="manifesto claro">
   <div class="wrap"><p class="rv">Uma barbearia não para. <b>Cliente chegando, barbeiro perguntando o próximo horário, Pix caindo, comissão pra fechar.</b> O CS Barber segura tudo isso em um lugar, do primeiro horário ao último cliente.</p></div>
   <div class="tira-vp" aria-hidden="true"><div class="tira"><img src="assets/lp/navalha.webp" alt="" width="868" height="1300" loading="lazy" decoding="async"><img src="assets/lp/degrade.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><img src="assets/lp/tesoura.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/secador.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/pb.webp" alt="" width="863" height="1300" loading="lazy" decoding="async"><img src="assets/lp/corte.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async"><img src="assets/lp/navalha.webp" alt="" width="868" height="1300" loading="lazy" decoding="async"><img src="assets/lp/degrade.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><img src="assets/lp/tesoura.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/secador.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/pb.webp" alt="" width="863" height="1300" loading="lazy" decoding="async"><img src="assets/lp/corte.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async"></div></div>
 </section>
@@ -686,7 +692,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="bella" id="bella">
+<section class="bella claro" id="bella">
   <div class="wrap bella-in">
     <div class="bella-txt rv">
       <p class="eyebrow">Onboarding guiado pela Bella</p>
@@ -748,7 +754,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="recursos" id="recursos">
+<section class="recursos claro" id="recursos">
   <div class="wrap">
     <div class="rv rec-topo"><h2 class="h2">Feito para quem vive o salão.</h2><p class="txt">Agenda, clientes, equipe e relatórios já vêm no plano. Pagamento online, fidelidade, avaliações e cupons entram quando a barbearia quiser.</p></div>
     <div class="mosaico rv">
@@ -770,7 +776,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="faq" id="faq">
+<section class="faq claro" id="faq">
   <div class="wrap faq-in">
     <h2 class="h2 rv">Dúvidas de quem está chegando.</h2>
     <div class="faq-lista rv">
