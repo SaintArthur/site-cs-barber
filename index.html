@@ -686,6 +686,12 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 .etapas li:not(.feito):not(.atual) button{cursor:default;opacity:.55}
 /* o "g" de "gira." descia sobre o "O" de "O sistema" (Rayan, 22/12/2026): entrelinha maior */
 .hero h1{line-height:1.06}
+/* 11h e 20h: as fotos de fundo eram quase pretas sob o véu (Rayan, 22/12/2026: "por que tem foto
+   que está preta"). Véu mais leve e a foto mais clara; o celular continua legível na frente. */
+.palco>.veu{background:linear-gradient(90deg,rgba(11,13,16,0),rgba(11,13,16,.28))}
+.palco>.veu.esq{background:linear-gradient(270deg,rgba(11,13,16,0),rgba(11,13,16,.32))}
+.palco img.foto[src*="cadeira"]{filter:brightness(1.75) contrast(1.05)}
+.palco img.foto[src*="/pb"]{filter:brightness(1.3)}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
