@@ -591,6 +591,24 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 .bella.claro{background:radial-gradient(60% 70% at 78% 50%,rgba(31,123,160,.12),transparent 70%),var(--bg)}
 .claro .mosaico>div:has(>.foto){--text:#eceef1;--text-2:#b2b8c0;--muted:#c9ced4;color:var(--text)}
 .claro .mosaico>div:not(:has(>.foto)){background:var(--bg-2)}
+/* BELLA EM EVIDÊNCIA (21/12/2026, Rayan: "deixa a Bella em evidência", "sobe a seção dela") */
+.chip-bella{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;text-decoration:none;color:var(--text);font-size:14px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(31,123,160,.22);border:1px solid rgba(124,196,224,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,border-color .2s;max-width:100%}
+.chip-bella img{width:28px;height:28px;border-radius:50%;flex:none}
+.chip-bella span{min-width:0}.chip-bella b{color:var(--azul-ink);font-weight:700}
+.chip-bella svg{width:14px;height:14px;flex:none;transition:transform .2s}
+.chip-bella:hover{background:rgba(31,123,160,.32);border-color:var(--azul-ink)}.chip-bella:hover svg{transform:translateX(3px)}
+.hero-txt .chip-bella{margin-bottom:6px}
+.nav-bella{display:inline-flex;align-items:center;gap:7px;color:var(--text)!important;font-weight:600!important}
+.nav-bella img{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px rgba(124,196,224,.5)}
+/* a seção da Bella ganha o azul da marca, diferente do preto e do claro */
+.bella.destaque{background:radial-gradient(70% 80% at 80% 45%,rgba(124,196,224,.22),transparent 70%),linear-gradient(160deg,#0f3d55 0%,#0b2232 55%,#0b0d10 100%)}
+.bella.destaque{--line:rgba(124,196,224,.22)}
+.bella.destaque .h2{font-size:clamp(36px,4.6vw,64px)}
+@media(min-width:901px){.bella-palco{padding-left:230px}.bella-foto{width:280px;height:280px;top:40px;box-shadow:0 0 0 6px #0d2d40,0 30px 60px -20px rgba(0,0,0,.9)}}
+@media(max-width:560px){.chip-bella{font-size:13px}}
+/* telas do sistema no claro: a foto do interior vira só uma textura */
+.vitrine.claro .vitrine-bg{opacity:.12;filter:grayscale(1)}
+.vitrine.claro .vitrine-veu{background:linear-gradient(180deg,var(--bg) 0%,rgba(244,243,240,.7) 40%,var(--bg) 100%)}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -635,7 +653,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="marca" href="#top" aria-label="CS Barber, início"><img src="assets/lp/cs-barber.svg" alt="" width="114" height="32"></a>
     <ul>
       <li><a href="#telas">O sistema</a></li>
-      <li><a href="#bella">Bella</a></li>
+      <li><a href="#bella" class="nav-bella"><img src="assets/lp/bella-avatar-96.webp" alt="" width="22" height="22">Bella</a></li>
       <li><a href="#dia">Um dia</a></li>
       <li><a href="#recursos">Recursos</a></li>
       <li><a href="#faq">Dúvidas</a></li>
@@ -656,6 +674,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hero-veu" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-txt">
+      <a class="chip-bella h-in" href="#bella"><img src="assets/lp/bella-avatar-96.webp" alt="" width="28" height="28"><span><b>Novo:</b> a Bella configura a sua barbearia com você</span><svg><use href="#arrow"/></svg></a>
       <p class="eyebrow h-in">Sistema de gestão para barbearia</p>
       <h1 class="h-in d1">A cadeira gira. O&nbsp;sistema acompanha.</h1>
       <p class="hero-sub h-in d2">Agenda, clientes, equipe e pagamentos em uma tela só, para você cuidar do corte e não da planilha.</p>
@@ -676,23 +695,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="tira-vp" aria-hidden="true"><div class="tira"><img src="assets/lp/navalha.webp" alt="" width="868" height="1300" loading="lazy" decoding="async"><img src="assets/lp/degrade.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><img src="assets/lp/tesoura.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/secador.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/pb.webp" alt="" width="863" height="1300" loading="lazy" decoding="async"><img src="assets/lp/corte.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async"><img src="assets/lp/navalha.webp" alt="" width="868" height="1300" loading="lazy" decoding="async"><img src="assets/lp/degrade.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><img src="assets/lp/tesoura.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/secador.webp" alt="" width="867" height="1300" loading="lazy" decoding="async"><img src="assets/lp/pb.webp" alt="" width="863" height="1300" loading="lazy" decoding="async"><img src="assets/lp/corte.webp" alt="" width="1040" height="1300" loading="lazy" decoding="async"></div></div>
 </section>
 
-<section class="vitrine" id="telas">
-  <img class="vitrine-bg" src="assets/lp/interior.webp" alt="" width="1300" height="864" loading="lazy" decoding="async">
-  <div class="vitrine-veu" aria-hidden="true"></div>
-  <div class="wrap vitrine-in">
-    <div class="rv centro">
-      <p class="eyebrow">A visão do dono</p>
-      <h2 class="h2">O seu negócio inteiro numa tela. Receita, agenda e comissão.</h2>
-      <p class="txt">Essa é a tela de verdade, não uma ilustração: o que entrou nos últimos dias, quem vem a seguir e quanto cada barbeiro tem para receber.</p>
-    </div>
-    <div class="vitrine-aparelhos rv">
-      <div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-negocio.webp" alt="Tela real do CS Barber no computador: painel Negócio com a receita dos últimos 7 dias, os próximos agendamentos e os barbeiros em destaque" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div>
-      <div class="phone vitrine-cel flut"><img src="assets/lp/cel-negocio.webp" alt="Tela real do painel Negócio no celular" width="600" height="1298" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<section class="bella claro" id="bella">
+<section class="bella destaque" id="bella">
   <div class="wrap bella-in">
     <div class="bella-txt rv">
       <p class="eyebrow">Onboarding guiado pela Bella</p>
@@ -726,6 +729,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+
+<section class="vitrine claro" id="telas">
+  <img class="vitrine-bg" src="assets/lp/interior.webp" alt="" width="1300" height="864" loading="lazy" decoding="async">
+  <div class="vitrine-veu" aria-hidden="true"></div>
+  <div class="wrap vitrine-in">
+    <div class="rv centro">
+      <p class="eyebrow">A visão do dono</p>
+      <h2 class="h2">O seu negócio inteiro numa tela. Receita, agenda e comissão.</h2>
+      <p class="txt">Essa é a tela de verdade, não uma ilustração: o que entrou nos últimos dias, quem vem a seguir e quanto cada barbeiro tem para receber.</p>
+    </div>
+    <div class="vitrine-aparelhos rv">
+      <div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-negocio.webp" alt="Tela real do CS Barber no computador: painel Negócio com a receita dos últimos 7 dias, os próximos agendamentos e os barbeiros em destaque" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div>
+      <div class="phone vitrine-cel flut"><img src="assets/lp/cel-negocio.webp" alt="Tela real do painel Negócio no celular" width="600" height="1298" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+
 
 <section class="dia" id="dia">
   <div class="wrap">
