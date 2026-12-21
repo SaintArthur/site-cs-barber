@@ -471,6 +471,72 @@ section[id]{scroll-margin-top:72px}
 .passo-nav:has(.voltar[hidden]):has(.seguir[hidden]){display:none}
 body.vendo-form .dock{opacity:0!important;pointer-events:none!important;transform:translateY(130%)!important}
 body.vendo-form .wa-fab{opacity:0!important;pointer-events:none!important;transform:scale(.8)!important}
+/* menos genérico (21/12/2026): pergunta por passo, opções em cartão com ícone, prévia ao lado */
+.form-topo .fh{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--azul-ink);font-weight:600}
+.form-topo .fsub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.form-topo{border-bottom:0;padding-bottom:12px;margin-bottom:0}
+.etapas{margin-bottom:30px}
+h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;font-weight:800;font-stretch:92%}
+.passo-sub{font-size:15px;color:var(--muted);margin:8px 0 6px;max-width:46ch}
+.passo.entra{animation:entra .45s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+/* cartões de opção */
+.radios.seg label.op{flex-direction:column;gap:10px;min-height:104px;border-radius:16px;padding:16px 8px 14px;position:relative;background:rgba(255,255,255,.02)}
+.op-ico{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);transition:color .2s,transform .3s var(--ease)}
+.op-ico--lojas{width:auto;height:30px}
+.radios label.op:hover{border-color:#4a5058;background:rgba(255,255,255,.04)}
+.radios label.op:hover .op-ico{transform:translateY(-2px)}
+.radios label.op:has(input:checked){background:rgba(31,123,160,.14);border-color:var(--azul-ink);box-shadow:0 0 0 3px rgba(124,196,224,.12)}
+.radios label.op:has(input:checked) .op-ico{color:var(--azul-ink)}
+.radios label.op::after{content:"";position:absolute;top:9px;right:9px;width:18px;height:18px;border-radius:50%;background:var(--azul-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230b0d10' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;transform:scale(0);transition:transform .25s var(--ease)}
+.radios label.op:has(input:checked)::after{transform:scale(1)}
+@media(max-width:560px){#fs-time .radios.seg{grid-auto-flow:row;grid-template-columns:1fr 1fr}.radios.seg label.op{min-height:92px}}
+/* interesses: ícone no lugar da caixinha, marca no canto */
+#fs-interesse .chips label{gap:12px;min-height:56px;position:relative;padding:0 40px 0 14px;font-size:14px;background:rgba(255,255,255,.02)}
+#fs-interesse .chips label::before{position:absolute;right:14px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%}
+#fs-interesse .chips label:has(input:checked)::before{border-radius:50%}
+#fs-interesse .chips .op-ico{width:24px;height:24px;flex:none}
+#fs-interesse .chips label:has(input:checked){background:rgba(31,123,160,.14);border-color:var(--azul-ink);color:var(--text)}
+#fs-interesse .chips label:has(input:checked) .op-ico{color:var(--azul-ink)}
+#fs-interesse .chips label span{line-height:1.25}
+/* navegação: voltar em círculo, Enter no computador */
+.passo-nav .voltar,.passo-fim .voltar{width:56px;height:56px;min-height:56px;padding:0;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.passo-nav .voltar svg,.passo-fim .voltar svg{width:20px;height:20px;transform:rotate(180deg)}
+.dica-enter{display:none;margin-top:12px;text-align:center;font-size:12.5px;color:var(--faint)}
+.dica-enter kbd{font:inherit;font-weight:600;color:var(--text-2);border:1px solid var(--line-2);border-radius:6px;padding:2px 7px;margin-left:4px}
+@media(hover:hover) and (pointer:fine){.passo-nav:has(.seguir:not([hidden]))+.dica-enter{display:block}}
+/* PRÉVIA ao lado (só no computador; no celular a revisão do passo 4 cumpre o papel) */
+.previa{display:none}
+@media(min-width:961px){
+  .cta-txt .passos{display:none}
+  .previa{display:block;margin-top:6px}
+}
+.previa-rot{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.previa-rot .ponto{width:8px;height:8px;border-radius:50%;background:var(--azul-ink);box-shadow:0 0 0 0 rgba(124,196,224,.6);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(124,196,224,0)}100%{box-shadow:0 0 0 0 rgba(124,196,224,0)}}
+.previa-card{max-width:420px;background:linear-gradient(160deg,rgba(31,123,160,.16),rgba(19,22,26,.9) 55%);border:1px solid var(--line-2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transform:rotate(-1.5deg)}
+.previa-topo{display:flex;align-items:center;gap:14px}
+.previa-logo{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:var(--faint);border:1.5px dashed var(--line-2);transition:all .4s var(--ease)}
+.previa.com-nome .previa-logo{color:#fff;border:0;background:linear-gradient(135deg,var(--azul),var(--azul-ink))}
+.previa-nome{min-width:0;display:flex;flex-direction:column;gap:4px}
+.previa-nome strong{font-size:19px;font-weight:800;color:var(--faint);overflow-wrap:anywhere}
+.previa-nome strong.cheio{color:var(--text)}
+.previa-link{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.previa-link b{color:var(--azul-ink);font-weight:600}
+.previa-dados{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
+.previa-dados div{background:rgba(11,13,16,.85);padding:12px 12px 11px;min-width:0}
+.previa-dados dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.previa-dados dd{font-size:14px;font-weight:700;color:var(--faint);margin-top:4px;overflow-wrap:anywhere}
+.previa-dados dd.cheio{color:var(--text)}
+.previa-mods p{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.previa-mods ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.previa-mods li{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(31,123,160,.18);color:var(--text);animation:entra .35s var(--ease) both}
+.previa-mods li.vazio{background:transparent;border:1px dashed var(--line-2);color:var(--faint);font-weight:500;animation:none}
+.previa-pe{font-size:12.5px;color:var(--muted);padding-top:14px;border-top:1px solid var(--line)}
+.pisca{animation:pisca .6s var(--ease)}
+@keyframes pisca{from{color:var(--azul-ink)}}
+@media(prefers-reduced-motion:reduce){.passo.entra,.previa-mods li,.pisca,.previa-rot .ponto{animation:none}.previa-card{transform:none}}
+.fgrid>.passo-tit+.passo-sub{margin-top:-12px}
+@media(max-width:560px){.dica-enter{display:none!important}}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -684,9 +750,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><span>2</span><div><strong>Montamos com você</strong><em>Serviços, barbeiros, horários e seus dados.</em></div></li>
         <li><span>3</span><div><strong>7 dias na operação real</strong><em>Sem cartão de crédito. Se não seguir, a conta para.</em></div></li>
       </ol>
+      <div class="previa" aria-hidden="true">
+        <p class="previa-rot"><span class="ponto"></span>Sua barbearia, tomando forma</p>
+        <div class="previa-card">
+          <div class="previa-topo"><span class="previa-logo" data-p="ini">B</span><div class="previa-nome"><strong data-p="barb" data-vazio="Sua barbearia">Sua barbearia</strong><span class="previa-link">csbarber.conectasolucoes.ia.br/b/<b data-p="slug">sua-barbearia</b></span></div></div>
+          <dl class="previa-dados">
+            <div><dt>Dono</dt><dd data-p="nome" data-vazio="—">—</dd></div>
+            <div><dt>Unidades</dt><dd data-p="uni" data-vazio="—">—</dd></div>
+            <div><dt>Equipe</dt><dd data-p="time" data-vazio="—">—</dd></div>
+          </dl>
+          <div class="previa-mods"><p>Começa por</p><ul data-p="int"><li class="vazio">O que você marcar no passo 3</li></ul></div>
+          <p class="previa-pe">7 dias grátis, sem cartão. Começa quando você confirmar.</p>
+        </div>
+      </div>
     </div>
     <div class="lead-form" id="leadbox">
-      <div class="form-topo"><p class="fh">Comece seu teste</p><p class="fsub">Leva cerca de um minuto</p></div>
+      <div class="form-topo"><p class="fh">Teste grátis de 7 dias</p><p class="fsub" id="conta-passo" aria-live="polite">Passo 1 de 4</p></div>
       <form id="lead" novalidate>
         <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;font-size:16px" aria-hidden="true">
         <ol class="etapas" aria-label="Passos do cadastro">
@@ -695,35 +774,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><button type="button" data-ir="2" disabled><b>3</b><span>Interesses</span></button></li>
           <li><button type="button" data-ir="3" disabled><b>4</b><span>Confirmar</span></button></li>
         </ol>
-        <div class="fgrid passo" data-passo="0"><p class="passo-tit">Sobre você</p>
+        <div class="fgrid passo" data-passo="0"><h3 class="passo-tit">Como a gente fala com você?</h3><p class="passo-sub">O e-mail vira o seu login. O WhatsApp é por onde a equipe acompanha o seu teste.</p>
           <div class="f"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required placeholder="Nome e sobrenome"><span class="err" id="e-nome">Informe o seu nome.</span></div>
           <div class="f"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@suabarbearia.com"><small class="ajuda">Vira o seu login no sistema.</small><span class="err" id="e-email">Informe um e-mail válido.</span></div>
           <div class="f"><label for="f-wpp">WhatsApp</label><input id="f-wpp" name="wpp" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(27) 90000-0000"><small class="ajuda">É por aqui que a gente fala com você.</small><span class="err" id="e-wpp">Informe um celular ou fixo com DDD. De fora do Brasil, comece com + e o código do país.</span></div>
         </div>
-        <div class="fgrid passo" data-passo="1" hidden><p class="passo-tit">Sobre a barbearia</p>
+        <div class="fgrid passo" data-passo="1" hidden><h3 class="passo-tit">Como é a sua barbearia hoje?</h3><p class="passo-sub">Com isso a agenda já nasce do tamanho da sua operação.</p>
           <div class="f"><label for="f-barb">Nome da barbearia</label><input id="f-barb" name="barbearia" autocomplete="organization" required placeholder="Ex.: Barbearia do Léo"><span class="err" id="e-barb">Informe o nome da barbearia.</span></div>
           <fieldset class="fset" id="fs-uni">
             <legend>Quantas unidades</legend>
-            <div class="radios seg"><label><input type="radio" name="unidades" value="1"><span>1</span></label><label><input type="radio" name="unidades" value="2"><span>2</span></label><label><input type="radio" name="unidades" value="3 ou mais"><span>3 ou mais</span></label></div>
+            <div class="radios seg"><label class="op"><input type="radio" name="unidades" value="1"><svg class="op-ico op-ico--lojas" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 0)" opacity="1"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5h14.8L21 10a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 19v-4.5h4V19"/></g></svg><span>1</span></label><label class="op"><input type="radio" name="unidades" value="2"><svg class="op-ico op-ico--lojas" viewBox="0 0 31 24" aria-hidden="true"><g transform="translate(0 0)" opacity="0.45"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5h14.8L21 10a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 19v-4.5h4V19"/></g><g transform="translate(7 0)" opacity="1"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5h14.8L21 10a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 19v-4.5h4V19"/></g></svg><span>2</span></label><label class="op"><input type="radio" name="unidades" value="3 ou mais"><svg class="op-ico op-ico--lojas" viewBox="0 0 38 24" aria-hidden="true"><g transform="translate(0 0)" opacity="0.45"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5h14.8L21 10a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 19v-4.5h4V19"/></g><g transform="translate(7 0)" opacity="0.45"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5h14.8L21 10a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 19v-4.5h4V19"/></g><g transform="translate(14 0)" opacity="1"><path d="M4 10v9h16v-9"/><path d="M3 10l1.6-5h14.8L21 10a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 19v-4.5h4V19"/></g></svg><span>3 ou mais</span></label></div>
             <span class="err" id="e-uni">Escolha quantas unidades você tem.</span>
           </fieldset>
           <fieldset class="fset" id="fs-time">
             <legend>Quantos barbeiros atendem hoje</legend>
-            <div class="radios seg"><label><input type="radio" name="barbeiros" value="Só eu"><span>Só eu</span></label><label><input type="radio" name="barbeiros" value="2 a 4"><span>2 a 4</span></label><label><input type="radio" name="barbeiros" value="5 a 9"><span>5 a 9</span></label><label><input type="radio" name="barbeiros" value="10 ou mais"><span>10 ou mais</span></label></div>
+            <div class="radios seg"><label class="op"><input type="radio" name="barbeiros" value="Só eu"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c.8-3.4 3.4-5.2 6.5-5.2s5.7 1.8 6.5 5.2"/></svg><span>Só eu</span></label><label class="op"><input type="radio" name="barbeiros" value="2 a 4"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"/><path d="M3.5 19c.7-3 2.8-4.6 5.5-4.6s4.8 1.6 5.5 4.6"/><circle cx="16.5" cy="7.5" r="2.4"/><path d="M15.5 13.6c2.6-.2 4.6 1.3 5.2 4.2"/></svg><span>2 a 4</span></label><label class="op"><input type="radio" name="barbeiros" value="5 a 9"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="2.6"/><path d="M7.2 18c.6-2.8 2.4-4.3 4.8-4.3s4.2 1.5 4.8 4.3"/><circle cx="5.5" cy="9.5" r="2"/><path d="M2.5 18c.3-2 1.4-3.1 3-3.4"/><circle cx="18.5" cy="9.5" r="2"/><path d="M21.5 18c-.3-2-1.4-3.1-3-3.4"/></svg><span>5 a 9</span></label><label class="op"><input type="radio" name="barbeiros" value="10 ou mais"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="14.5" r="2.3"/><circle cx="16" cy="14.5" r="2.3"/><path d="M4 21c.4-1.6 2-2.6 4-2.6s3.6 1 4 2.6M12 21c.4-1.6 2-2.6 4-2.6s3.6 1 4 2.6"/></svg><span>10 ou mais</span></label></div>
             <span class="err" id="e-time">Escolha quantos barbeiros atendem hoje.</span>
           </fieldset>
         </div>
-        <div class="fgrid passo" data-passo="2" hidden><p class="passo-tit">O que você procura</p>
+        <div class="fgrid passo" data-passo="2" hidden><h3 class="passo-tit">Por onde você quer começar?</h3><p class="passo-sub">Marque quantos quiser. A implementação começa por aí.</p>
           <fieldset class="fset" id="fs-interesse">
             <legend>O que mais te interessa</legend>
             <div class="chips">
-              <label><input type="checkbox" name="interesse" value="Agendamento online">Agendamento online</label>
-              <label><input type="checkbox" name="interesse" value="Pagamento online (Pix/cartão)">Pagamento online (Pix/cartão)</label>
-              <label><input type="checkbox" name="interesse" value="Programa de fidelidade">Programa de fidelidade</label>
-              <label><input type="checkbox" name="interesse" value="Avaliações no Google">Avaliações no Google</label>
-              <label><input type="checkbox" name="interesse" value="Gestão de mais de uma unidade">Gestão de mais de uma unidade</label>
-              <label><input type="checkbox" name="interesse" value="Relatórios e financeiro">Relatórios e financeiro</label>
-              <label><input type="checkbox" name="interesse" value="Outro" id="chk-outro">Outro</label>
+              <label><input type="checkbox" name="interesse" value="Agendamento online"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2.2 2.2 4.6-4.6"/></svg><span>Agendamento online</span></label>
+              <label><input type="checkbox" name="interesse" value="Pagamento online (Pix/cartão)"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>Pagamento online (Pix/cartão)</span></label>
+              <label><input type="checkbox" name="interesse" value="Programa de fidelidade"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Programa de fidelidade</span></label>
+              <label><input type="checkbox" name="interesse" value="Avaliações no Google"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M12 8l.9 1.8 2 .3-1.5 1.4.4 2L12 12.6l-1.8.9.4-2-1.5-1.4 2-.3z"/></svg><span>Avaliações no Google</span></label>
+              <label><input type="checkbox" name="interesse" value="Gestão de mais de uma unidade"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20.5V9l5-3v14.5M10 9.5l9 2.5v8.5"/><path d="M7 11.5h1M7 14.5h1M13 14.5h2M13 17.5h2"/></svg><span>Gestão de mais de uma unidade</span></label>
+              <label><input type="checkbox" name="interesse" value="Relatórios e financeiro"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span>Relatórios e financeiro</span></label>
+              <label><input type="checkbox" name="interesse" value="Outro" id="chk-outro"><svg class="op-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span>Outro</span></label>
             </div>
             <span class="err" id="e-interesse">Escolha ao menos uma opção.</span>
             <div class="f full" id="wrap-outro" hidden style="margin-top:12px">
@@ -752,7 +831,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                CORS do sistema, que é mudança de produção e ainda não foi autorizada. -->
           <details class="cupom full"><summary>Tenho um cupom de parceiro</summary><div class="f"><label for="f-cupom">Cupom de parceiro</label><input id="f-cupom" name="cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div></details>
         </div>
-        <div class="passo" data-passo="3" hidden><p class="passo-tit">Confira antes de criar</p><p class="passo-sub">Revise os dados. Ao confirmar, a sua barbearia nasce na hora.</p>
+        <div class="passo" data-passo="3" hidden><h3 class="passo-tit">Tudo certo?</h3><p class="passo-sub">Revise os dados. Ao confirmar, a sua barbearia nasce na hora.</p>
           <div class="resumo" id="resumo"></div>
           <!-- ACEITE EXPLÍCITO, e não "ao enviar você concorda" (22/10/2026).
              Este envio passou a CRIAR a conta, e o sistema grava o aceite como prova: data,
@@ -760,14 +839,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              registrar como declaração da pessoa algo que ela não declarou. A caixa nasce
              desmarcada e o botão só liga com ela marcada. -->
         <label class="aceite"><input type="checkbox" id="f-termos" name="termos"><i aria-hidden="true"></i><span>Li e aceito os <a href="https://csbarber.conectasolucoes.ia.br/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="https://csbarber.conectasolucoes.ia.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
-        <div class="passo-fim"><button type="button" class="voltar" data-ir="2">Voltar</button><button class="btn" type="submit" disabled aria-describedby="aviso-dados">Confirmar e criar <svg><use href="#check"/></svg></button></div>
+        <div class="passo-fim"><button type="button" class="voltar" data-ir="2" aria-label="Voltar"><svg><use href="#arrow"/></svg></button><button class="btn" type="submit" disabled aria-describedby="aviso-dados">Confirmar e criar <svg><use href="#check"/></svg></button></div>
         <!-- Aviso de dados (LGPD): descreve o fluxo que existe de verdade, e ele
              mudou em 22/10/2026. Agora o envio CRIA a conta da barbearia no
              sistema, além de registrar o lead no webhook. Dizer que "abre o
              WhatsApp" seria descrever um caminho que não acontece mais. -->
         <small id="aviso-dados">Ao enviar, criamos a conta da sua barbearia no CS Barber com estes dados e levamos você direto para ela. Eles também ficam registrados com a Conecta Soluções, que usa seu contato só para falar deste pedido, como prevê a LGPD.</small>
         </div>
-        <div class="passo-nav"><button type="button" class="voltar" hidden>Voltar</button><button type="button" class="seguir">Continuar <svg><use href="#arrow"/></svg></button></div>
+        <div class="passo-nav"><button type="button" class="voltar" hidden aria-label="Voltar"><svg><use href="#arrow"/></svg></button><button type="button" class="seguir">Continuar <svg><use href="#arrow"/></svg></button></div>
+        <p class="dica-enter" aria-hidden="true">ou aperte <kbd>Enter ↵</kbd></p>
         
         <div class="ou"><span>ou</span></div>
         <a class="wa-link escape" href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20prefiro%20conversar%20antes%20de%20preencher%20o%20formul%C3%A1rio" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Prefiro conversar no WhatsApp</span></a>
@@ -1218,6 +1298,9 @@ if(RM.matches){
       if(k===i)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');
       s.querySelector('button').disabled=k>=i;
     });
+    const conta=document.getElementById('conta-passo');
+    if(conta)conta.textContent='Passo '+(i+1)+' de '+passos.length;
+    passos[i].classList.remove('entra');void passos[i].offsetWidth;passos[i].classList.add('entra');
     btVoltar.hidden=i===0||i===passos.length-1;
     btSeguir.hidden=i===passos.length-1;
     if(i===passos.length-1)montarResumo();
@@ -1243,6 +1326,28 @@ if(RM.matches){
   /* A faixa "Quero testar" do celular cobria o próprio formulário: some enquanto ele está à vista. */
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('vendo-form',e.isIntersecting)),{rootMargin:'0px 0px -20% 0px'}).observe(box);
+  }
+  /* A PRÉVIA ao lado (QuickBooks e HoneyBook mostram o que está sendo montado enquanto se
+     preenche). Só desenha o que a pessoa digitou: o link é uma aproximação do endereço que o
+     sistema gera pelo nome, e por isso a caixa diz "tomando forma", não "o seu link". */
+  const previa=document.querySelector('.previa');
+  if(previa){
+    const p=k=>previa.querySelector('[data-p="'+k+'"]');
+    const slug=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+    const poe=(el,v)=>{const t=v||el.dataset.vazio||'';if(el.textContent!==t){el.textContent=t;el.classList.toggle('cheio',!!v);el.classList.remove('pisca');void el.offsetWidth;if(v)el.classList.add('pisca')}};
+    const atualizar=()=>{
+      const b=form.barbearia.value.trim();
+      poe(p('barb'),b);p('slug').textContent=slug(b)||'sua-barbearia';
+      p('ini').textContent=(b[0]||'B').toUpperCase();previa.classList.toggle('com-nome',!!b);
+      poe(p('nome'),form.nome.value.trim());
+      const u=form.querySelector('input[name="unidades"]:checked'),t=form.querySelector('input[name="barbeiros"]:checked');
+      poe(p('uni'),u?(u.value==='1'?'1 unidade':u.value+' unidades'):'');
+      poe(p('time'),t?(t.value==='Só eu'?'Só você':t.value+' barbeiros'):'');
+      const marc=[...form.querySelectorAll('input[name="interesse"]:checked')].map(c=>c.value==='Outro'&&form.outro.value.trim()?form.outro.value.trim():c.value);
+      const ul=p('int');
+      ul.innerHTML=marc.length?marc.map(m=>'<li>'+esc(m)+'</li>').join(''):'<li class="vazio">O que você marcar no passo 3</li>';
+    };
+    form.addEventListener('input',atualizar);form.addEventListener('change',atualizar);atualizar();
   }
   const WEBHOOK='https://webhook.komplexagrowth.com/webhook/6f7529a7-5191-4820-93d8-af0da11feabb';
 
