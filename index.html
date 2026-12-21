@@ -13,7 +13,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>CS Barber | Sistema para barbearia</title>
 <meta name="description" content="Sua barbearia inteira em um sistema só: agenda, clientes, equipe e pagamentos em um único lugar. Montado do jeito da sua operação e testado por 7 dias antes de você decidir.">
 <meta name="theme-color" content="#0b0d10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b0d10%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2726%27 text-anchor=%27middle%27 fill=%27%237cc4e0%27%3ECS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="assets/lp/favicon-cs.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.csbarber.ia.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -115,7 +115,7 @@ section[id]{scroll-margin-top:72px}
 .hero-veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,16,.92) 0%,rgba(11,13,16,.55) 50%,rgba(11,13,16,.25) 100%),linear-gradient(180deg,rgba(11,13,16,.6) 0%,transparent 30%,rgba(11,13,16,.95) 100%)}
 .hero-in{position:relative;width:100%;margin-top:auto;padding-top:120px;padding-bottom:clamp(56px,8vw,88px);display:flex;gap:48px;align-items:flex-end;justify-content:space-between}
 .hero-txt{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:26px}
-.hero h1{font-size:clamp(48px,7.4vw,118px);line-height:.9;font-weight:800;font-stretch:120%;letter-spacing:-.03em;text-wrap:balance}
+.hero h1{font-size:clamp(40px,7.4vw,118px);line-height:.9;font-weight:800;font-stretch:120%;letter-spacing:-.03em;text-wrap:balance}
 .hero-sub{font-size:clamp(17px,1.5vw,19px);color:var(--text-2);max-width:480px}
 .hero-acoes{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 .selos{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--text-2)}
@@ -357,8 +357,8 @@ section[id]{scroll-margin-top:72px}
 .lead-form #aviso-dados{font-size:12px}
 /* logo */
 .marca{display:inline-flex;align-items:center;gap:10px}
-.marca img{width:30px;height:auto;flex:none}
-.rod-logo{width:92px;height:auto}
+.marca img{height:32px;width:auto;display:block}
+.rod-logo{height:44px;width:auto}
 /* Bella */
 .bella{position:relative;padding-block:clamp(90px,11vw,150px);overflow:hidden;background:radial-gradient(60% 70% at 78% 50%,rgba(31,123,160,.18),transparent 70%),var(--bg)}
 .bella-in{display:flex;flex-wrap:wrap;gap:clamp(48px,7vw,96px);align-items:center}
@@ -368,11 +368,11 @@ section[id]{scroll-margin-top:72px}
 .bella-lista li{display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--line)}
 .bella-lista strong{font-size:17px}
 .bella-lista span{color:var(--muted);font-size:15px;line-height:1.5}
-.bella-cel{flex:0 1 380px;min-width:0;display:flex;justify-content:center}
+.bella-cel{flex:0 1 500px;min-width:0;display:flex;justify-content:center}
 .chat{width:min(360px,100%);background:var(--bg-2);border:1px solid var(--line-2);border-radius:40px;padding:14px;box-shadow:0 50px 100px -30px rgba(0,0,0,.95),0 0 0 6px #050607}
 .chat-in{background:#f4f5f7;color:#16181c;border-radius:28px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
 .chat-topo{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #e1e4e8}
-.chat-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1f7ba0,#7cc4e0);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.chat-av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#dbe9f0;flex:none}
 .chat-topo b{display:block;font-size:15px}.chat-topo i{font-style:normal;font-size:12px;color:#5a6270}
 .bal{max-width:86%;padding:10px 14px;border-radius:18px}
 .bal.ela{background:#fff;border:1px solid #e1e4e8;border-bottom-left-radius:6px;align-self:flex-start}
@@ -389,7 +389,19 @@ section[id]{scroll-margin-top:72px}
 .chip-b{align-self:flex-start;font-size:13px;font-weight:600;color:#1f7ba0;border:1px solid #b7dceb;background:#eef7fb;border-radius:999px;padding:7px 12px}
 
 .marca{white-space:nowrap}.nav-cta{white-space:nowrap}
-@media(max-width:420px){.marca{font-size:16px;gap:8px}.marca img{width:26px}.nav-cta{font-size:13px;padding:0 14px;min-height:40px}}
+@media(max-width:420px){.marca{font-size:16px;gap:8px}.marca img{height:28px}.nav-cta{font-size:13px;padding:0 14px;min-height:40px}}
+
+.bella-palco{position:relative;padding-left:176px}
+.phone-chat{width:320px}
+.phone-chat .chat-in{border-radius:40px;padding:56px 16px 24px}
+.phone .chat-av{aspect-ratio:auto;border-radius:50%;width:36px;height:36px}
+.bella-foto{position:absolute;left:0;top:60px;z-index:2;width:200px;height:200px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--bg),0 30px 60px -20px rgba(0,0,0,.9)}
+.bella-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bella-foto .mao{transform-origin:24% 74%;animation:aceno 2.2s ease-in-out .6s 3}
+@keyframes aceno{0%,100%{transform:rotate(0)}15%,45%{transform:rotate(14deg)}30%,60%{transform:rotate(-8deg)}75%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.bella-foto .mao{animation:none}}
+@media(max-width:560px){.bella-palco{padding-left:0;padding-top:96px;display:flex;justify-content:center}.bella-foto{width:140px;height:140px;top:0;left:50%;transform:translateX(-50%)}.phone-chat{width:min(320px,100%)}}
+@media(max-width:400px){.hero h1{font-size:clamp(38px,12.4vw,48px)}}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -431,7 +443,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="marca" href="#top" aria-label="CS Barber, início"><img src="assets/lp/cs-barber-marca.svg" alt="" width="30" height="32">CS BARBER</a>
+    <a class="marca" href="#top" aria-label="CS Barber, início"><img src="assets/lp/cs-barber.svg" alt="" width="114" height="32"></a>
     <ul>
       <li><a href="#telas">O sistema</a></li>
       <li><a href="#bella">Bella</a></li>
@@ -505,18 +517,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul>
     </div>
     <div class="bella-cel rv">
-      <div class="chat" role="img" aria-label="Exemplo de conversa com a Bella: o dono diz o horário de funcionamento e ela mostra um cartão para conferir">
-        <div class="chat-in" aria-hidden="true">
-          <div class="chat-topo"><span class="chat-av">B</span><div><b>Bella</b><i>Configurando a sua barbearia</i></div></div>
-          <div class="bal ela">Que dias e em que horário a barbearia abre?</div>
-          <div class="bal eu">De terça a sábado, das 9 às 19. Almoço das 12 às 13.</div>
-          <div class="cartao-b">
-            <header>Funcionamento<em>Para conferir</em></header>
-            <dl><dt>Dias</dt><dd>Terça a sábado</dd><dt>Horário</dt><dd>09:00 às 19:00</dd><dt>Pausa</dt><dd>12:00 às 13:00</dd></dl>
-            <div class="acoes"><span>Corrigir</span><span>Registrar</span></div>
+      <div class="bella-palco">
+        <div class="bella-foto" aria-hidden="true"><img src="assets/lp/bella-acenando-base.webp" alt="" width="512" height="512" loading="lazy"><img class="mao" src="assets/lp/bella-acenando-mao.webp" alt="" width="512" height="512" loading="lazy"></div>
+        <div class="phone phone-chat" role="img" aria-label="Exemplo de conversa com a Bella no celular: o dono diz o horário de funcionamento e ela mostra um cartão para conferir">
+          <div class="chat-in" aria-hidden="true">
+            <div class="chat-topo"><img class="chat-av" src="assets/lp/bella-avatar-96.webp" alt="" width="36" height="36"><div><b>Bella</b><i>Configurando a sua barbearia</i></div></div>
+            <div class="bal ela">Que dias e em que horário a barbearia abre?</div>
+            <div class="bal eu">De terça a sábado, das 9 às 19. Almoço das 12 às 13.</div>
+            <div class="cartao-b">
+              <header>Funcionamento<em>Para conferir</em></header>
+              <dl><dt>Dias</dt><dd>Terça a sábado</dd><dt>Horário</dt><dd>09:00 às 19:00</dd><dt>Pausa</dt><dd>12:00 às 13:00</dd></dl>
+              <div class="acoes"><span>Corrigir</span><span>Registrar</span></div>
+            </div>
+            <div class="bal ela">Agora os serviços. Pode mandar uma foto da tabela de preços.</div>
+            <span class="chip-b">Foto da tabela de preços</span>
           </div>
-          <div class="bal ela">Agora os serviços. Pode mandar uma foto da tabela de preços.</div>
-          <span class="chip-b">Foto da tabela de preços</span>
         </div>
       </div>
     </div>
@@ -694,7 +709,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer class="rodape">
   <div class="wrap rod-in">
-    <img class="rod-logo" src="assets/cs-barber-logo.svg" alt="CS Barber" width="92" height="98" loading="lazy">
+    <img class="rod-logo" src="assets/lp/cs-barber.svg" alt="CS Barber" width="157" height="44" loading="lazy">
     <ul>
       <li><a href="#telas">O sistema</a></li>
       <li><a href="#faq">Dúvidas</a></li>
