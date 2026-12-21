@@ -651,8 +651,11 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 /* A tela nunca encosta no canto arredondado (22/12/2026, Rayan: "no celular, na primeira seção,
    está cortando o nome do cliente"). As capturas não têm a área segura do aparelho: o "Olá,
    Rafael" e a barra de baixo ficavam sob a curva. A tela ganha a faixa de status em cima, na cor
-   do topo da própria captura, e um respiro embaixo. */
-.phone img{box-sizing:border-box;padding:7.5% 2.5% 4%;background:var(--topo,#14171b);object-fit:contain;object-position:center top}
+   do topo da própria captura, e um respiro embaixo; a curva acompanha a largura do aparelho
+   (cqw), senão no celular de 360px ela continuava comendo o texto. Só a imagem filha direta:
+   com ".phone img" a regra esticava o rosto da Bella dentro da conversa. */
+.phone:has(>img){container-type:inline-size}
+.phone>img,.par .phone>img,.um .phone>img,.m-cel .phone>img{box-sizing:content-box;padding:4.5cqw 0 3cqw;background:linear-gradient(var(--topo,#1a1e23) 50%,var(--pe,#0d0c11) 50%);border-radius:11cqw}
 /* lupa sobre a tela do notebook: o trecho que importa, num tamanho que se lê (Impeccable F7) */
 .com-zoom{position:relative;width:100%}
 .m-nb .com-zoom{width:min(100%,400px);margin-inline:auto}
@@ -757,7 +760,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>7 dias grátis</li><li>Sem cartão de crédito</li><li>Acompanhamento pelo WhatsApp</li>
       </ul>
     </div>
-    <div class="hero-cel h-in d3"><div class="phone " style="--topo:#1a1e23"><img src="assets/lp/cel-agenda-dono.webp" alt="Tela real do CS Barber: a agenda do dia no celular do dono, com atendimentos pagos e a confirmar" width="600" height="1298" loading="eager" decoding="async"></div></div>
+    <div class="hero-cel h-in d3"><div class="phone " style="--topo:#1a1e23;--pe:#0b0d11"><img src="assets/lp/cel-agenda-dono.webp" alt="Tela real do CS Barber: a agenda do dia no celular do dono, com atendimentos pagos e a confirmar" width="600" height="1298" loading="eager" decoding="async"></div></div>
   </div>
 </section>
 
@@ -810,7 +813,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="vitrine-aparelhos rv">
       <div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-negocio.webp" alt="Tela real do CS Barber no computador: painel Negócio com a receita dos últimos 7 dias, os próximos agendamentos e os barbeiros em destaque" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div>
-      <div class="phone vitrine-cel flut" style="--topo:#1a1e23"><img src="assets/lp/cel-negocio.webp" alt="Tela real do painel Negócio no celular" width="600" height="1298" loading="lazy" decoding="async"></div>
+      <div class="phone vitrine-cel flut" style="--topo:#1a1e23;--pe:#0c0e12"><img src="assets/lp/cel-negocio.webp" alt="Tela real do painel Negócio no celular" width="600" height="1298" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -822,12 +825,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="cena">
       <div class="lado-txt rv"><span class="hora" aria-hidden="true">08h</span><p class="eyebrow">O cliente agenda sozinho</p><h2 class="h2">A agenda já está cheia antes de você abrir a porta.</h2><p class="txt">O cliente escolheu serviço, barbeiro e horário pelo link da barbearia, e recebeu lembrete. Ninguém precisou responder o WhatsApp de madrugada.</p></div>
       <div class="lado-img rv"><div class="palco"><img class="foto" src="assets/lp/salao.webp" alt="Barbearia moderna e vazia, pronta para o primeiro cliente" width="1040" height="1300" loading="lazy" decoding="async"><div class="veu"></div>
-        <div class="par"><div class="phone sobe" style="--topo:#1a1e23"><img src="assets/lp/cel-servico.webp" alt="Tela real: o cliente escolhe o serviço no link da barbearia" width="600" height="1298" loading="lazy" decoding="async"></div><div class="phone desce" style="--topo:#1a1e23"><img src="assets/lp/cel-horarios.webp" alt="Tela real: o cliente escolhe o dia e o horário livre" width="600" height="1298" loading="lazy" decoding="async"></div></div></div></div>
+        <div class="par"><div class="phone sobe" style="--topo:#1a1e23;--pe:#1a1e23"><img src="assets/lp/cel-servico.webp" alt="Tela real: o cliente escolhe o serviço no link da barbearia" width="600" height="1298" loading="lazy" decoding="async"></div><div class="phone desce" style="--topo:#1a1e23;--pe:#1a1e23"><img src="assets/lp/cel-horarios.webp" alt="Tela real: o cliente escolhe o dia e o horário livre" width="600" height="1298" loading="lazy" decoding="async"></div></div></div></div>
     </div>
     <div class="cena inv">
       <div class="lado-txt rv"><span class="hora" aria-hidden="true">11h</span><p class="eyebrow">O barbeiro no celular</p><h2 class="h2">Cada barbeiro com o dia dele na mão.</h2><p class="txt">Quem vem, o serviço, se já pagou. A ficha de quem está na cadeira fica na barbearia, não no celular de alguém.</p></div>
       <div class="lado-img rv"><div class="palco"><img class="foto" src="assets/lp/cadeira.webp" alt="Cliente sentado na cadeira do barbeiro, em ambiente escuro" width="1300" height="867" loading="lazy" decoding="async"><div class="veu esq"></div>
-        <div class="um esq"><div class="phone " style="--topo:#1a1e23"><img src="assets/lp/cel-barbeiro.webp" alt="Tela real: o dia do barbeiro Carlos, com quatro atendimentos" width="600" height="1298" loading="lazy" decoding="async"></div></div></div></div>
+        <div class="um esq"><div class="phone " style="--topo:#1a1e23;--pe:#0b0d11"><img src="assets/lp/cel-barbeiro.webp" alt="Tela real: o dia do barbeiro Carlos, com quatro atendimentos" width="600" height="1298" loading="lazy" decoding="async"></div></div></div></div>
     </div>
     <div class="cena">
       <div class="lado-txt rv"><span class="hora" aria-hidden="true">16h</span><p class="eyebrow">Pagamento e agenda juntos</p><h2 class="h2">O pagamento cai e a agenda já sabe.</h2><p class="txt">Pix, crédito, débito ou dinheiro: cada atendimento mostra como foi pago. O que falta receber aparece antes de virar prejuízo.</p></div>
@@ -839,7 +842,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="cena inv">
       <div class="lado-txt rv"><span class="hora" aria-hidden="true">20h</span><p class="eyebrow">Fim do expediente</p><h2 class="h2">Você apaga a luz com o dia fechado.</h2><p class="txt">Receita do dia, comissão de cada barbeiro e a agenda de amanhã, prontas. Sem caderno e sem conta no fim da noite.</p><a class="link-seta dia-cta" href="#testar">Testar isso na sua barbearia, 7 dias grátis</a></div>
       <div class="lado-img rv"><div class="palco"><img class="foto" src="assets/lp/pb.webp" alt="Retrato em preto e branco de um cliente de barba" width="863" height="1300" loading="lazy" decoding="async"><div class="veu esq"></div>
-        <div class="um esq"><div class="phone " style="--topo:#1a1e23"><img src="assets/lp/cel-cliente.webp" alt="Tela real: o cliente vê o próximo agendamento e confirma presença" width="600" height="1298" loading="lazy" decoding="async"></div></div></div></div>
+        <div class="um esq"><div class="phone " style="--topo:#1a1e23;--pe:#0b0d11"><img src="assets/lp/cel-cliente.webp" alt="Tela real: o cliente vê o próximo agendamento e confirma presença" width="600" height="1298" loading="lazy" decoding="async"></div></div></div></div>
     </div>
   </div>
 </section>
@@ -850,7 +853,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="mosaico rv">
       <div class="m1"><img class="foto" src="assets/lp/navalha.webp" alt="Barbeiro tatuado trabalhando com navalha" width="868" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Agenda online</strong><span>Link da barbearia com serviço, barbeiro e horário.</span></div></div>
       <div class="m2"><img class="foto" src="assets/lp/interior.webp" alt="Interior de barbearia com cadeiras e parede de tijolo" width="1300" height="864" loading="lazy" decoding="async"><div class="rot"><strong>Equipe e comissão</strong><span>Cada barbeiro com a sua porcentagem.</span></div></div>
-      <div class="m3 m-cel"><div class="phone " style="--topo:#0b0d0f"><img src="assets/lp/cel-avaliacao.webp" alt="Tela real: o cliente avalia o atendimento" width="600" height="1298" loading="lazy" decoding="async"></div><div class="rot"><strong>Avaliações</strong><span>O cliente avalia logo depois do corte.</span></div></div>
+      <div class="m3 m-cel"><div class="phone " style="--topo:#0b0d0f;--pe:#1a1e23"><img src="assets/lp/cel-avaliacao.webp" alt="Tela real: o cliente avalia o atendimento" width="600" height="1298" loading="lazy" decoding="async"></div><div class="rot"><strong>Avaliações</strong><span>O cliente avalia logo depois do corte.</span></div></div>
       <div class="m4"><img class="foto" src="assets/lp/secador.webp" alt="Barbeiro secando o cabelo de um cliente" width="867" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Pagamento online</strong><span>Pix e cartão pelo link, quando a barbearia quiser.</span></div></div>
       <div class="m5"><img class="foto" src="assets/lp/corte.webp" alt="Corte com tesoura em close" width="1040" height="1300" loading="lazy" decoding="async"><div class="rot"><strong>Fidelidade</strong><span>Pontos para o cliente voltar.</span></div></div>
       <div class="m6 m-nb"><div class="com-zoom"><div class="laptop "><div class="lap-scr"><img src="assets/lp/nb-clientes.webp" alt="Tela real: a lista de clientes da barbearia" width="1600" height="1000" loading="lazy" decoding="async"></div><div class="lap-base"></div></div><img class="zoom" src="assets/lp/zoom-clientes.webp" alt="" width="1260" height="275" loading="lazy" decoding="async"></div><div class="rot"><strong>Clientes</strong><span>Quem veio, o que fez e quanto gastou.</span></div></div>
