@@ -408,6 +408,19 @@ section[id]{scroll-margin-top:72px}
 #fs-interesse .chips label:has(input:checked)::before{background:var(--azul-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230b0d10' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--azul-ink)}
 @media(max-width:560px){#fs-interesse .chips{grid-template-columns:1fr}}
 
+/* forma do protótipo: uma coluna, caixa de marcar no aceite (21/12/2026) */
+.fgrid{grid-template-columns:1fr;gap:20px}
+.lead-form{flex:1.15 1 460px;max-width:640px}
+.lead-form .f small.ajuda{display:block;margin:0;font-size:13px;color:var(--muted)}
+.f input[aria-invalid="true"]~small.ajuda{display:none}
+.aceite{align-items:flex-start;margin:24px 0 0}
+.aceite i{order:-1;width:20px;height:20px;border-radius:6px;margin-top:1px;background:var(--bg);border:1.5px solid var(--line-2)}
+.aceite i::after{display:none}
+.aceite input:checked+i{background:var(--azul-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230b0d10' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--azul-ink)}
+.radios.seg label,.radios label{border-radius:999px}
+.lead-form .btn{margin-top:20px}
+#fs-usa .radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fs-usa .radios label{min-width:0}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
 <!-- FAQPage gerado A PARTIR das perguntas e respostas visíveis na
@@ -627,8 +640,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;font-size:16px" aria-hidden="true">
         <div class="fgrid">
           <div class="f"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required placeholder="Nome e sobrenome"><span class="err" id="e-nome">Informe o seu nome.</span></div>
-          <div class="f"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@suabarbearia.com"><span class="err" id="e-email">Informe um e-mail válido.</span></div>
-          <div class="f"><label for="f-wpp">WhatsApp</label><input id="f-wpp" name="wpp" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(27) 90000-0000"><span class="err" id="e-wpp">Informe um celular ou fixo com DDD. De fora do Brasil, comece com + e o código do país.</span></div>
+          <div class="f"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@suabarbearia.com"><small class="ajuda">Vira o seu login no sistema.</small><span class="err" id="e-email">Informe um e-mail válido.</span></div>
+          <div class="f"><label for="f-wpp">WhatsApp</label><input id="f-wpp" name="wpp" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(27) 90000-0000"><small class="ajuda">É por aqui que a gente fala com você.</small><span class="err" id="e-wpp">Informe um celular ou fixo com DDD. De fora do Brasil, comece com + e o código do país.</span></div>
           <div class="f"><label for="f-barb">Nome da barbearia</label><input id="f-barb" name="barbearia" autocomplete="organization" required placeholder="Ex.: Barbearia do Léo"><span class="err" id="e-barb">Informe o nome da barbearia.</span></div>
           <fieldset class="fset" id="fs-uni">
             <legend>Quantas unidades</legend>
