@@ -420,6 +420,56 @@ section[id]{scroll-margin-top:72px}
 .radios.seg label,.radios label{border-radius:999px}
 .lead-form .btn{margin-top:20px}
 #fs-usa .radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fs-usa .radios label{min-width:0}
+/* passos (21/12/2026) */
+.etapas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 26px}
+.etapas button{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:8px;cursor:default;color:var(--muted);font-size:13px;font-weight:600}
+.etapas button::before{content:"";display:block;height:4px;border-radius:999px;background:var(--line)}
+.etapas b{display:none}
+.etapas li.atual button{color:var(--text)}
+.etapas li.atual button::before{background:var(--azul-ink)}
+.etapas li.feito button{color:var(--text-2);cursor:pointer}
+.etapas li.feito button::before{background:var(--azul)}
+.etapas li.feito button:hover{color:var(--text)}
+.etapas button:focus-visible{outline:2px solid var(--azul-ink);outline-offset:4px;border-radius:4px}
+.passo-tit{font-size:18px;font-weight:700;color:var(--text);margin:0;outline:none}
+.passo-sub{font-size:14px;color:var(--muted);margin:4px 0 18px}
+.passo-nav{display:flex;gap:10px;margin-top:24px}
+.passo-nav button{font:inherit;cursor:pointer;min-height:56px;border-radius:999px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,border-color .2s,transform .2s}
+.passo-nav .voltar{background:transparent;color:var(--text);border:1px solid var(--line-2);padding:0 24px}
+.passo-nav .voltar:hover{border-color:var(--azul-ink)}
+.passo-nav .seguir{flex:1;background:var(--text);color:var(--bg);border:0}
+.passo-nav .seguir svg{width:18px;height:18px;transition:transform .2s}
+.passo-nav .seguir:hover{background:#fff;transform:translateY(-1px)}.passo-nav .seguir:hover svg{transform:translateX(4px)}
+.passo[data-passo="3"]~.passo-nav{margin-top:12px}
+.resumo{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.resumo-quem{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.resumo-rosto{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--azul),var(--azul-ink))}
+.resumo-texto{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.resumo-texto strong{font-size:17px;overflow-wrap:anywhere}.resumo-texto span{font-size:14px;color:var(--muted)}
+.resumo-alterar{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--azul-ink);padding:8px 4px;flex:none}
+.resumo-alterar:hover{text-decoration:underline}.resumo-alterar:focus-visible{outline:2px solid var(--azul-ink);border-radius:4px}
+.resumo-grande{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.resumo-grande div{padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.resumo-grande div+div{border-left:1px solid var(--line)}
+.resumo-grande dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.resumo-grande dd{font-size:26px;font-weight:750;font-stretch:110%}
+.resumo-lista{border-top:1px solid var(--line)}
+.resumo-linha{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:12px;padding:10px 18px;font-size:14px}
+.resumo-linha+.resumo-linha{border-top:1px solid var(--line)}
+.resumo-linha dt{color:var(--muted)}.resumo-linha dd{color:var(--text);overflow-wrap:anywhere}
+@media(max-width:480px){.resumo-linha{grid-template-columns:1fr auto}.resumo-linha dt{grid-column:1/-1;font-size:12px;margin-bottom:-8px}}
+/* confirmação depois de enviar: selo com o check que se desenha, como o bilhete do agendamento */
+.lead-form .thanks{text-align:center}
+.lead-form .thanks>svg{width:64px;height:64px;padding:16px;border-radius:50%;background:var(--azul);color:#fff;box-shadow:0 0 0 10px rgba(31,123,160,.18);animation:selo .46s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes selo{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.lead-form .thanks>svg{animation:none}}
+
+.passo-fim{display:flex;gap:10px;margin-top:20px}
+.passo-fim .voltar{font:inherit;cursor:pointer;min-height:56px;border-radius:999px;font-weight:700;font-size:16px;background:transparent;color:var(--text);border:1px solid var(--line-2);padding:0 24px}
+.passo-fim .voltar:hover{border-color:var(--azul-ink)}
+.passo-fim .btn{flex:1;margin-top:0!important}
+.passo-nav:has(.voltar[hidden]):has(.seguir[hidden]){display:none}
+body.vendo-form .dock{opacity:0!important;pointer-events:none!important;transform:translateY(130%)!important}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
@@ -638,10 +688,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="form-topo"><p class="fh">Comece seu teste</p><p class="fsub">Leva cerca de um minuto</p></div>
       <form id="lead" novalidate>
         <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;font-size:16px" aria-hidden="true">
-        <div class="fgrid">
+        <ol class="etapas" aria-label="Passos do cadastro">
+          <li class="atual" aria-current="step"><button type="button" data-ir="0" disabled><b>1</b><span>Você</span></button></li>
+          <li><button type="button" data-ir="1" disabled><b>2</b><span>Barbearia</span></button></li>
+          <li><button type="button" data-ir="2" disabled><b>3</b><span>Interesses</span></button></li>
+          <li><button type="button" data-ir="3" disabled><b>4</b><span>Confirmar</span></button></li>
+        </ol>
+        <div class="fgrid passo" data-passo="0"><p class="passo-tit">Sobre você</p>
           <div class="f"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required placeholder="Nome e sobrenome"><span class="err" id="e-nome">Informe o seu nome.</span></div>
           <div class="f"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@suabarbearia.com"><small class="ajuda">Vira o seu login no sistema.</small><span class="err" id="e-email">Informe um e-mail válido.</span></div>
           <div class="f"><label for="f-wpp">WhatsApp</label><input id="f-wpp" name="wpp" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="(27) 90000-0000"><small class="ajuda">É por aqui que a gente fala com você.</small><span class="err" id="e-wpp">Informe um celular ou fixo com DDD. De fora do Brasil, comece com + e o código do país.</span></div>
+        </div>
+        <div class="fgrid passo" data-passo="1" hidden><p class="passo-tit">Sobre a barbearia</p>
           <div class="f"><label for="f-barb">Nome da barbearia</label><input id="f-barb" name="barbearia" autocomplete="organization" required placeholder="Ex.: Barbearia do Léo"><span class="err" id="e-barb">Informe o nome da barbearia.</span></div>
           <fieldset class="fset" id="fs-uni">
             <legend>Quantas unidades</legend>
@@ -653,17 +711,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="radios seg"><label><input type="radio" name="barbeiros" value="Só eu"><span>Só eu</span></label><label><input type="radio" name="barbeiros" value="2 a 4"><span>2 a 4</span></label><label><input type="radio" name="barbeiros" value="5 a 9"><span>5 a 9</span></label><label><input type="radio" name="barbeiros" value="10 ou mais"><span>10 ou mais</span></label></div>
             <span class="err" id="e-time">Escolha quantos barbeiros atendem hoje.</span>
           </fieldset>
-
+        </div>
+        <div class="fgrid passo" data-passo="2" hidden><p class="passo-tit">O que você procura</p>
           <fieldset class="fset" id="fs-interesse">
             <legend>O que mais te interessa</legend>
             <div class="chips">
-              <label><input type="checkbox" role="switch" name="interesse" value="Agendamento online">Agendamento online</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Pagamento online (Pix/cartão)">Pagamento online (Pix/cartão)</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Programa de fidelidade">Programa de fidelidade</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Avaliações no Google">Avaliações no Google</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Gestão de mais de uma unidade">Gestão de mais de uma unidade</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Relatórios e financeiro">Relatórios e financeiro</label>
-              <label><input type="checkbox" role="switch" name="interesse" value="Outro" id="chk-outro">Outro</label>
+              <label><input type="checkbox" name="interesse" value="Agendamento online">Agendamento online</label>
+              <label><input type="checkbox" name="interesse" value="Pagamento online (Pix/cartão)">Pagamento online (Pix/cartão)</label>
+              <label><input type="checkbox" name="interesse" value="Programa de fidelidade">Programa de fidelidade</label>
+              <label><input type="checkbox" name="interesse" value="Avaliações no Google">Avaliações no Google</label>
+              <label><input type="checkbox" name="interesse" value="Gestão de mais de uma unidade">Gestão de mais de uma unidade</label>
+              <label><input type="checkbox" name="interesse" value="Relatórios e financeiro">Relatórios e financeiro</label>
+              <label><input type="checkbox" name="interesse" value="Outro" id="chk-outro">Outro</label>
             </div>
             <span class="err" id="e-interesse">Escolha ao menos uma opção.</span>
             <div class="f full" id="wrap-outro" hidden style="margin-top:12px">
@@ -671,7 +730,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <input id="f-outro" name="outro" placeholder="Ex.: controle de comissão"><span class="err" id="e-outro">Diga o que mais você precisa, ou desmarque Outro.</span>
             </div>
           </fieldset>
-
           <fieldset class="fset" id="fs-usa">
             <legend>Já usa algum sistema?</legend>
             <div class="radios">
@@ -684,7 +742,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <input id="f-qual" name="qual" placeholder="Nome do sistema"><span class="err" id="e-qual">Informe o nome do sistema.</span>
             </div>
           </fieldset>
-
           <!-- CUPOM DE PARCEIRO (25/11/2026). Só o CÓDIGO vai ao sistema, e o sistema decide
                tudo: se vale, quanto desconta, por quanto tempo. Nada aqui calcula ou promete
                desconto, porque nada que sai do navegador é confiável para isso. O link do
@@ -694,18 +751,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                CORS do sistema, que é mudança de produção e ainda não foi autorizada. -->
           <details class="cupom full"><summary>Tenho um cupom de parceiro</summary><div class="f"><label for="f-cupom">Cupom de parceiro</label><input id="f-cupom" name="cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div></details>
         </div>
-        <!-- ACEITE EXPLÍCITO, e não "ao enviar você concorda" (22/10/2026).
+        <div class="passo" data-passo="3" hidden><p class="passo-tit">Confira antes de criar</p><p class="passo-sub">Revise os dados. Ao confirmar, a sua barbearia nasce na hora.</p>
+          <div class="resumo" id="resumo"></div>
+          <!-- ACEITE EXPLÍCITO, e não "ao enviar você concorda" (22/10/2026).
              Este envio passou a CRIAR a conta, e o sistema grava o aceite como prova: data,
              versão do texto e IP. Deduzir o aceite de um clique em "Começar meu teste" seria
              registrar como declaração da pessoa algo que ela não declarou. A caixa nasce
              desmarcada e o botão só liga com ela marcada. -->
-        <label class="aceite"><input type="checkbox" role="switch" id="f-termos" name="termos"><i aria-hidden="true"></i><span>Li e aceito os <a href="https://csbarber.conectasolucoes.ia.br/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="https://csbarber.conectasolucoes.ia.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
-        <button class="btn" type="submit" disabled aria-describedby="aviso-dados">Começar meu teste grátis <svg><use href="#arrow"/></svg></button>
+        <label class="aceite"><input type="checkbox" id="f-termos" name="termos"><i aria-hidden="true"></i><span>Li e aceito os <a href="https://csbarber.conectasolucoes.ia.br/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="https://csbarber.conectasolucoes.ia.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+        <div class="passo-fim"><button type="button" class="voltar" data-ir="2">Voltar</button><button class="btn" type="submit" disabled aria-describedby="aviso-dados">Confirmar e criar <svg><use href="#check"/></svg></button></div>
         <!-- Aviso de dados (LGPD): descreve o fluxo que existe de verdade, e ele
              mudou em 22/10/2026. Agora o envio CRIA a conta da barbearia no
              sistema, além de registrar o lead no webhook. Dizer que "abre o
              WhatsApp" seria descrever um caminho que não acontece mais. -->
         <small id="aviso-dados">Ao enviar, criamos a conta da sua barbearia no CS Barber com estes dados e levamos você direto para ela. Eles também ficam registrados com a Conecta Soluções, que usa seu contato só para falar deste pedido, como prevê a LGPD.</small>
+        </div>
+        <div class="passo-nav"><button type="button" class="voltar" hidden>Voltar</button><button type="button" class="seguir">Continuar <svg><use href="#arrow"/></svg></button></div>
+        
         <div class="ou"><span>ou</span></div>
         <a class="wa-link escape" href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20prefiro%20conversar%20antes%20de%20preencher%20o%20formul%C3%A1rio" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Prefiro conversar no WhatsApp</span></a>
         <noscript><p class="nojs">Este formulário precisa de JavaScript para montar a sua mensagem. <a href="https://wa.me/5527998296657?text=Ol%C3%A1%2C%20quero%20testar%20o%20CS%20Barber%20por%207%20dias." target="_blank" rel="noopener">Fale direto no WhatsApp</a> e a gente monta o seu teste por lá.</p></noscript>
@@ -1113,6 +1175,74 @@ if(RM.matches){
   });
   form.addEventListener('input',revalida);
   form.addEventListener('change',revalida);
+  /* PASSOS (21/12/2026, Rayan: "deixe o formulário em passos e por último faça o de
+     confirmação igual o CS Barber faz no agendamento"). Os campos são os mesmos e as regras
+     também: cada passo confere só as regras dos campos que estão nele, e o envio continua
+     sendo o de sempre, mais abaixo. Este escutador vem ANTES do envio de propósito: o Enter
+     num passo do meio avança em vez de enviar, e se algum passo anterior ainda tiver erro, o
+     envio volta para ele em vez de focar um campo escondido. */
+  const passos=[...form.querySelectorAll('.passo')];
+  const segs=[...box.querySelectorAll('.etapas li')];
+  const btVoltar=form.querySelector('.passo-nav .voltar'),btSeguir=form.querySelector('.passo-nav .seguir');
+  const resumo=document.getElementById('resumo');
+  let atual=0;
+  const doPasso=i=>regras.filter(r=>passos[i].contains(r.campos[0]));
+  const confere=i=>{let e=null;doPasso(i).forEach(r=>{if(marca(r,!r.ok())&&!e)e=r});if(e){e.campos[0].focus();return false}return true};
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const montarResumo=()=>{
+    const marc=[...form.querySelectorAll('input[name="interesse"]:checked')].map(c=>c.value==='Outro'&&form.outro.value.trim()?'Outro: '+form.outro.value.trim():c.value);
+    const usa=form.querySelector('input[name="usa"]:checked');
+    const sistema=usa?(usa.value==='Sim'?(form.qual.value.trim()||'Sim'):'Nenhum'):'';
+    const cup=cupomCampo?limparCupom(cupomCampo.value):'';
+    const nomeB=form.barbearia.value.trim();
+    const linha=(rot,val,ir)=>'<div class="resumo-linha"><dt>'+rot+'</dt><dd>'+esc(val)+'</dd><button type="button" class="resumo-alterar" data-ir="'+ir+'">Alterar</button></div>';
+    resumo.innerHTML=
+      '<div class="resumo-quem"><span class="resumo-rosto" aria-hidden="true">'+esc((nomeB[0]||'B').toUpperCase())+'</span>'+
+      '<span class="resumo-texto"><strong>'+esc(nomeB)+'</strong><span>'+esc(form.nome.value.trim())+'</span></span>'+
+      '<button type="button" class="resumo-alterar" data-ir="1">Alterar</button></div>'+
+      '<dl class="resumo-grande"><div><dt>Unidades</dt><dd>'+esc(form.unidades.value)+'</dd></div><div><dt>Barbeiros</dt><dd>'+esc(form.barbeiros.value)+'</dd></div></dl>'+
+      '<dl class="resumo-lista">'+
+        linha('E-mail',form.email.value.trim(),0)+
+        linha('WhatsApp',tel.value,0)+
+        linha('Interesses',marc.join(', '),2)+
+        linha('Sistema atual',sistema,2)+
+        (cup?linha('Cupom',cup,2):'')+
+      '</dl>';
+  };
+  const ir=(i,foco=true)=>{
+    atual=i;
+    passos.forEach((p,k)=>{p.hidden=k!==i});
+    segs.forEach((s,k)=>{
+      s.classList.toggle('feito',k<i);s.classList.toggle('atual',k===i);
+      if(k===i)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');
+      s.querySelector('button').disabled=k>=i;
+    });
+    btVoltar.hidden=i===0||i===passos.length-1;
+    btSeguir.hidden=i===passos.length-1;
+    if(i===passos.length-1)montarResumo();
+    const topo=box.getBoundingClientRect().top;
+    if(topo<0)window.scrollBy({top:topo-90,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(foco){const alvo=passos[i].querySelector('input:not([type=hidden]):not([tabindex="-1"]),.passo-tit');if(alvo){if(alvo.classList.contains('passo-tit'))alvo.setAttribute('tabindex','-1');alvo.focus({preventScroll:true})}}
+  };
+  btSeguir.addEventListener('click',()=>{if(confere(atual))ir(atual+1)});
+  btVoltar.addEventListener('click',()=>ir(atual-1));
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b&&!b.disabled)ir(+b.dataset.ir)});
+  form.addEventListener('submit',e=>{
+    if(atual<passos.length-1){e.preventDefault();e.stopImmediatePropagation();btSeguir.click();return}
+    for(let i=0;i<passos.length-1;i++){
+      if(!doPasso(i).every(r=>r.ok())){e.preventDefault();e.stopImmediatePropagation();ir(i);confere(i);return}
+    }
+  });
+  /* O botão de enviar mora no último passo e nasce desligado, e o Enter de um formulário só
+     envia pelo primeiro botão de enviar: nos passos do meio o Enter não faria nada. Aqui ele
+     avança, como o Continuar. */
+  form.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&atual<passos.length-1&&e.target.matches('input:not([type=checkbox]):not([type=radio])')){e.preventDefault();btSeguir.click()}
+  });
+  /* A faixa "Quero testar" do celular cobria o próprio formulário: some enquanto ele está à vista. */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('vendo-form',e.isIntersecting)),{rootMargin:'0px 0px -20% 0px'}).observe(box);
+  }
   const WEBHOOK='https://webhook.komplexagrowth.com/webhook/6f7529a7-5191-4820-93d8-af0da11feabb';
 
   form.addEventListener('submit',e=>{
