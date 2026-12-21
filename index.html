@@ -402,6 +402,11 @@ section[id]{scroll-margin-top:72px}
 @media(prefers-reduced-motion:reduce){.bella-foto .mao{animation:none}}
 @media(max-width:560px){.bella-palco{padding-left:0;padding-top:96px;display:flex;justify-content:center}.bella-foto{width:140px;height:140px;top:0;left:50%;transform:translateX(-50%)}.phone-chat{width:min(320px,100%)}}
 @media(max-width:400px){.hero h1{font-size:clamp(38px,12.4vw,48px)}}
+#fs-interesse .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fs-interesse .chips label{width:100%;justify-content:flex-start;padding:0 16px;border-radius:12px;min-height:48px}
+#fs-interesse .chips label::before{content:"";width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line-2);flex:none;transition:all .2s}
+#fs-interesse .chips label:has(input:checked)::before{background:var(--azul-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230b0d10' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--azul-ink)}
+@media(max-width:560px){#fs-interesse .chips{grid-template-columns:1fr}}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
