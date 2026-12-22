@@ -692,6 +692,13 @@ h3.passo-tit{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.
 .palco>.veu.esq{background:linear-gradient(270deg,rgba(11,13,16,0),rgba(11,13,16,.32))}
 .palco img.foto[src*="cadeira"]{filter:brightness(1.75) contrast(1.05)}
 .palco img.foto[src*="/pb"]{filter:brightness(1.3)}
+/* A ilha cobria o cabeçalho das telas ("1 de 4 · Serviço", "Olá, Carlos") e ficava em lugar
+   diferente em cada tamanho de celular (Rayan, 22/12/2026: "ta cortado o cabeçalho e
+   desalinhado"). Agora a tela começa ABAIXO de uma barra de status, como num iPhone, e a ilha
+   é medida na mesma régua (cqw da moldura), então fica centrada nessa barra em todos os tamanhos. */
+.phone>img,.par .phone>img,.um .phone>img,.m-cel .phone>img{padding-top:12.5cqw}
+.phone:has(>img)::before,.par .phone:has(>img)::before,.um .phone:has(>img)::before,.m-cel .phone:has(>img)::before{top:calc(var(--borda,9px) + 3.2cqw);height:6.6cqw;width:29%}
+.par .phone,.m-cel .phone{--borda:7px}.um .phone{--borda:8px}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CS Barber","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://www.csbarber.ia.br/","description":"Sistema de gestão para barbearia: agenda, clientes, equipe e pagamentos em um só lugar, com módulos que crescem junto com a operação.","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Conecta Soluções","url":"https://www.conectasolucoes.ia.br/"}}</script>
